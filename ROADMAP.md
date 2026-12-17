@@ -9,19 +9,23 @@ Fases orientativas de la reconstrucción. Cada fase se materializa en issues Lin
 - [x] Lint + typecheck + CI básico (Node 22.22.2, fijado en `.node-version` y `package.json > engines`)
 - [x] README / ROADMAP / ARCHITECTURE / AGENTS
 
-## Fase 2 — Diseño y contenido (en curso, GEN-8)
+## Fase 2 — Diseño y contenido (en curso)
 
-Orden incremental de PR (cada rama y PR sale y apunta a `rewrite/astro-v2`; nunca a `main`). Cada paso de implementación es una issue/PR posterior aprobada, no parte de GEN-8:
+Orden incremental de PR (cada rama y PR sale y apunta a `rewrite/astro-v2`; nunca a `main`). Orden vigente **H0 → H1 → resto**: cada paso de implementación es una issue/PR posterior aprobada.
 
-1. **Brief + Motion Direction (GEN-8, esta PR):** `docs/DESIGN_BRIEF.md` con la dirección aprobada «Boulevard urbano cálido» (tokens con verificación de contraste, HOME en 8 partes, reglas responsive) y el apartado **Motion Direction / Scroll Experience** aprobado (principios, hero cinematográfico, scroll storytelling, galería interactiva y bloque carbón, ritmo por secciones, storyboard de 4 momentos, matriz de efectos/fallback, tecnologías con límites y riesgos).
-2. **Producción y aprobación de assets:** el titular aporta las fotografías — **4 variantes independientes por cada uno de los 10 assets** (nunca collages), originales de alta resolución con encuadre amplio y zonas seguras, interiores/barra/fachada/terraza sin personas; edición fiel según el brief; registro del estado de cada asset en `docs/DESIGN_BRIEF.md`. No bloquea la fase siguiente al llegar de forma parcial.
-3. **Sistema visual y layout/header:** tokens `@theme` en `src/styles/global.css`, tipografías Fraunces + DM Sans autogestionadas y estructura de layout del header y la HOME.
-4. **Hero cinematográfico:** hero fotográfico responsive (16:9 desktop / 4:5 móvil) con entrada suave del titular y CTAs `Ver la carta` / `Cómo llegar`; vídeo ambiental solo futuro si hay material y aprobación.
-5. **Sección piloto de scroll storytelling:** única sección narrativa (desayuno → barra/pintxos → comida/ambiente) según el storyboard del brief; GSAP+ScrollTrigger/Lenis solo si se aprueban en su issue y aportan; alternativa móvil y `prefers-reduced-motion` desde el diseño.
-6. **Galería interactiva y sección carbón:** galería con táctil + teclado + controles visibles y bloque carbón de contraste con foto real en expand/reveal.
-7. **Resto de secciones:** franja de tres momentos, «Así es Boulevard», «Nuestra oferta», «Visítanos» y footer, dato a dato conforme se valide.
-8. **SEO, accesibilidad y QA:** SEO local, accesibilidad WCAG 2.2 AA, rendimiento (LCP/CLS/INP en móvil de gama media) y QA completo (detalle en fase 4).
-9. **Lanzamiento:** fase 5 (requiere autorización).
+1. **Brief + Motion Direction (GEN-8, hecho):** `docs/DESIGN_BRIEF.md` con la dirección aprobada «Boulevard urbano cálido» (tokens con verificación de contraste, HOME en 8 partes, reglas responsive) y el apartado **Motion Direction / Scroll Experience** aprobado (principios, hero cinematográfico, scroll storytelling, galería interactiva y bloque carbón, ritmo por secciones, storyboard de 4 momentos, matriz de efectos/fallback, tecnologías con límites y riesgos).
+2. **H0 — Incorporación, organización e inventario de assets multimedia (GEN-118, en curso):** incorpora en una PR el banco multimedia autorizado por el propietario: **39 imágenes únicas** en `src/assets/images/{barra,fachada,interior,terraza,carta,ambiente}/` y **4 GLB optimizados** en `public/media/models/{tortilla,cartel}/`; excluye las 21 copias exactas `-copia`; consolida permisos, procedencia, variantes y pendientes en `docs/ASSETS_INVENTORY.md`. Estado real: **21 de 22 assets mínimos presentes** (3 GLB + 18 imágenes); **vídeo interior `boulevard-interior-camarero-sirviendo.mp4` pendiente de entrega por el propietario**; camiseta 3D descartada (no está en la carpeta); sin póster independiente de tortilla (fallback accesible desde el GLB en H2); `boulevard-3d-cartel` disponible por asignar. No implementa secciones ni animaciones. **Bloquea H1.**
+3. **H1 — Sistema visual y home completa (GEN-60):** tokens `@theme` en `src/styles/global.css`, tipografías Fraunces + DM Sans autogestionadas y estructura de layout del header y la HOME, con el sistema visual sobre la base técnica de GEN-5 y el brief de GEN-8.
+4. **H2 — Hero 3D de tortilla y acercamiento con scroll (GEN-66):** hero con los modelos `tortilla-desktop-balanced.glb` y `tortilla-mobile-balanced.glb`; el fallback accesible se renderiza del GLB (no hay póster independiente). `boulevard-3d-cartel` queda disponible por asignar.
+5. **H3 — Transición cinematográfica tortilla/dueño (GEN-67):** parte de `boulevard-barra-dueno-tortilla` y su variante `-02`; la transición se probará primero por código y no requiere vídeo de transición.
+6. **H4 — Scroll experience del interior con secuencia (GEN-68):** fotografías `boulevard-interior` y variantes (`-02`…`-07`, `-panaderia`) y el vídeo `boulevard-interior-camarero-sirviendo.mp4` (pendiente de entrega/validación; no confundir con la fotografía de interior).
+7. **H5 — Perfeccionar fachada y terraza (GEN-69):** `boulevard-fachada` (+ `-02`) y `boulevard-terraza`.
+8. **H6 — Carta interactiva y detalles de ambiente (GEN-70):** 17 fotografías de carta (11 identificadores mínimos con sus correspondencias confirmadas y variantes adicionales) y 9 de ambiente (3 mínimos con variantes desktop/mobile y tomas extra).
+9. **Sección piloto de scroll storytelling:** única sección narrativa (desayuno → barra/pintxos → comida/ambiente) según el storyboard del brief; GSAP+ScrollTrigger/Lenis solo si se aprueban en su issue y aportan; alternativa móvil y `prefers-reduced-motion` desde el diseño.
+10. **Galería interactiva y sección carbón:** galería con táctil + teclado + controles visibles y bloque carbón de contraste con foto real en expand/reveal.
+11. **Resto de secciones:** franja de tres momentos, «Así es Boulevard», «Nuestra oferta», «Visítanos» y footer, dato a dato conforme se valide.
+12. **SEO, accesibilidad y QA:** SEO local, accesibilidad WCAG 2.2 AA, rendimiento (LCP/CLS/INP en móvil de gama media) y QA completo (detalle en fase 4).
+13. **Lanzamiento:** fase 5 (requiere autorización).
 
 - Datos de negocio: **solo con datos verificados y confirmados por el cliente**; ver inventario pendiente
 - Contenido: textos reales, fotografías propias. Prohibido importar automáticamente textos/fotos/reseñas del prototipo React anterior
@@ -35,6 +39,7 @@ Orden incremental de PR (cada rama y PR sale y apunta a `rewrite/astro-v2`; nunc
 - Estructura de la HOME en 8 partes y sus CTAs propuestos (titular provisional «Un lugar para cada momento»; «Ver la carta» y «Cómo llegar»).
 - Paleta y tipografías iniciales (crema, carbón, granate, caramelo, blanco roto; Fraunces + DM Sans), revisables tras ver las fotos reales.
 - Arquitectura técnica Astro (GEN-5): salida estática, Tailwind 4, cero JS cliente por defecto.
+- **H0 (GEN-118, 17/12/2026):** uso autorizado del material de `C:\Users\jeffe\Pictures\BOULEVARD\Candidatas`; GLB de tortilla `balanced` (selección CNT-2) y cartel optimizado en local con el pipeline CNT-2 (`20k` → mobile, `100k` → desktop, disponibles por asignar); 21 copias `-copia` excluidas del repo; correspondencias confirmadas `tapa-oreja` → `pincho-moruno`, `pincho-croqueta` → `plato-huevos-patatas-croqueta`, `plato-espaguetis` → `plato-tortellini`; camiseta 3D descartada; sin póster independiente de tortilla.
 
 **Pendiente de validar con el titular** (nada se publica como hecho hasta su confirmación; se registra en `docs/DESIGN_BRIEF.md` y se marca `TODO(VERIFICAR)` en código):
 
@@ -44,8 +49,8 @@ Orden incremental de PR (cada rama y PR sale y apunta a `rewrite/astro-v2`; nunc
 - [ ] Testimonios/reseñas (si los hay, con fuente y consentimiento)
 - [ ] Textos definitivos, titular definitivo del hero y CTAs finales
 - [ ] Contexto de ubicación del hero (Pamplona·Rochapea a confirmar)
-- [ ] Fotografías definitivas (10 assets con 4 variantes independientes cada uno, sin personas en interiores/barra/fachada/terraza) y sus permisos de uso
-- [ ] Vídeo ambiental del local, si existe material auténtico y se aprueba (opcional y posterior, no bloquea los assets)
+- [ ] Procedencia y derechos por archivo del banco multimedia de H0 (autorización general del propietario el 17/12/2026; falta confirmar qué piezas son fotografía real, edición fiel con IA o conceptual/ilustrativa, y derechos de imagen en las fotos de ambiente que muestran personas). El inventario real sustituye la expectativa inicial de «10 assets × 4 variantes» descrita en el brief de GEN-8: ver `docs/ASSETS_INVENTORY.md`.
+- [ ] Vídeo `boulevard-interior-camarero-sirviendo.mp4` (H4): **pendiente de entrega y validación** por el propietario; único mínimo de H0 ausente. No confundir con la fotografía de interior ni con el vídeo de tortilla girando (excluidos).
 - [ ] Servicios anunciados (terraza, para llevar, eventos privados) y cualquier dato de la referencia Eatbu
 
 ## Fase 3 — Testing refinado

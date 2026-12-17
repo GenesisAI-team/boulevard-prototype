@@ -1,8 +1,8 @@
 # DESIGN BRIEF — Boulevard (astro-v2)
 
-**Issue:** GEN-8 · **Estado:** dirección aprobada por el usuario («Boulevard urbano cálido») y Motion Direction / Scroll Experience aprobada (10/11/2026)
-**Alcance de este documento:** dirección artística, tokens, HOME, dirección de movimiento (Motion Direction / Scroll Experience), reglas responsive y brief fotográfico. No implementa código ni incluye assets: eso son PR posteriores según el orden fijado en `ROADMAP.md`.
-**Fecha:** 2026-11-09 · **Ampliación Motion Direction:** 2026-11-10
+**Issue:** GEN-8 · **Estado:** dirección aprobada por el usuario («Boulevard urbano cálido»), Motion Direction / Scroll Experience aprobada (10/11/2026) y actualización H0 de inventario de assets (GEN-118, 17/12/2026)
+**Alcance de este documento:** dirección artística, tokens, HOME, dirección de movimiento (Motion Direction / Scroll Experience), reglas responsive y brief fotográfico. No implementa código ni incluye assets: eso son PR posteriores según el orden fijado en `ROADMAP.md`. El inventario consolidado del material incorporado vive en `docs/ASSETS_INVENTORY.md`.
+**Fecha:** 2026-11-09 · **Ampliación Motion Direction:** 2026-11-10 · **Actualización H0 (GEN-118):** 2026-12-17
 
 ---
 
@@ -15,6 +15,8 @@
 **Registro de skills (requerido por la issue; verificado localmente el 10/11/2026):** se ha comprobado la disponibilidad real de las skills en los entornos locales de este agente (directorios `.agents/skills`, `.claude/skills`, `.codex/skills`, `.cursor`, `.gemini` y `.opencode` del usuario): `frontend-design`, `ui-ux-pro-max`, `GSAP Official Skills` (`greensock/gsap-skills`) y `Awwwards/Jury` (`juliobsz/skills`) **no están disponibles** (verificadas: no). `GOATED UI` tampoco está presente; la issue la define solo como repertorio experimental de ideas, no requisito. Los criterios aprobados de esta issue prevalecen sobre cualquier skill; no se instala ninguna skill ni dependencia por iniciativa del agente.
 
 **Ampliación aprobada hoy (10/11/2026, valores añadidos en esta revisión):** dirección de movimiento «Motion Direction / Scroll Experience» documentada en §4 (principios, hero cinematográfico, scroll storytelling, galería interactiva, sección carbón de contraste, ritmo por secciones, storyboard de 4 momentos, matriz sección/asset/efecto/interacción/fallback, tecnologías con límites y riesgos); ampliado el brief fotográfico para motion (§6.1) manteniendo los 10 assets con 4 variantes independientes por asset. Lo no reescrito en esta revisión (dirección visual, tokens, HOME, responsive e inventario) permanece aprobado tal como estaba.
+
+**Actualización H0 (GEN-118, 17/12/2026):** el banco multimedia autorizado por el propietario ya está incorporado y organizado en el repositorio; el inventario real (39 imágenes únicas y 4 GLB, con permisos, procedencia indiciaria, variantes, exclusiones y pendientes) es `docs/ASSETS_INVENTORY.md`. Estado real: **21 de 22 assets mínimos presentes** (3 GLB + 18 imágenes); falta el vídeo `boulevard-interior-camarero-sirviendo.mp4`, pendiente de entrega por el propietario. La camiseta 3D queda descartada (no está en la carpeta); **no hay póster independiente de tortilla** (el fallback accesible de H2 se renderizará del GLB); `boulevard-3d-cartel` (variantes mobile y desktop optimizadas con el pipeline CNT-2 a partir de 20k/100k) queda **disponible por asignar**, sin sección ni funcionalidad. Orden vigente: **H0 → H1 → resto** (ver `ROADMAP.md`). Esta actualización no cambia la dirección artística, la estructura de la HOME, la dirección de movimiento ni las secciones del brief.
 
 ---
 
@@ -236,6 +238,8 @@ Los assets concretos de cada escena se confirman con las fotos aprobadas (§6.1)
 
 ## 6. Brief fotográfico — 10 assets prioritarios
 
+> **Estado real tras H0 (GEN-118, 17/12/2026):** este apartado conserva el brief fotográfico aprobado en GEN-8 como referencia de dirección artística. El material realmente entregado, sus nombres, rutas, dimensiones, permisos y pendientes se rige por `docs/ASSETS_INVENTORY.md`: 39 imágenes únicas (2 de barra, 2 de fachada, 8 de interior, 1 de terraza, 17 de carta y 9 de ambiente) y 4 GLB. La expectativa inicial de «10 assets con 4 variantes independientes» queda sustituida por ese inventario real, sin redefinir secciones ni destinos; siguen pendientes de confirmación la procedencia por archivo (real / edición IA / conceptual) y los derechos de imagen. La camiseta 3D está descartada y no se solicita póster independiente de tortilla.
+
 El usuario aportará las fotografías reales en otro chat: **el brief no queda bloqueado por su ausencia**. La integración de archivos aprobados y optimizados en Astro es una fase/PR posterior (ver ROADMAP). Convenciones: capturas a la máxima resolución disponible, luz natural siempre que sea posible; si la variante móvil/desktop sale de recortar una sola toma, el recorte es fiel sin alterar arquitectura, rotulación ni productos. Los originales se piden conforme a la ampliación para motion (§6.1): alta resolución, encuadres amplios con zonas seguras y 4 variantes independientes por asset.
 
 | # | Asset | Destino en HOME | Tipo de captura | Variante móvil/desktop | Orientación | Alt orientativo (hasta foto real) | Derecho de uso | Fuente | Estado |
@@ -251,7 +255,7 @@ El usuario aportará las fotografías reales en otro chat: **el brief no queda b
 | 9 | `plato-destacado` | «Nuestra oferta» | Plato fotografiado en el local, preferentemente de una referencia ya validada de la carta `TODO(VERIFICAR)` | Móvil preferente | 4:5, ≥1200 px | «Plato servido del Boulevard» (nombre al validar) | Cedida por el titular `TODO(VERIFICAR)` | Fotografía aportada | Pendiente |
 | 10 | `detalle-ambiente` | Galería / «Así es Boulevard» | Detalle real de decoración, mesa o servicio (servilletas, rótulo, disposición de mesa) | Móvil preferente | 1:1 o 4:5, ≥1200 px | «Detalle del ambiente del Boulevard» | Cedida por el titular `TODO(VERIFICAR)` | Fotografía aportada | Pendiente |
 
-**Rutas previstas de integración (PR futura):** `src/assets/images/<asset>.<ext>`; el pipeline de imágenes de Astro (ver <https://docs.astro.build/en/guides/images/>) permitirá optimización y formatos modernos. El estado de cada asset se actualiza aquí al aprobarse el archivo.
+**Rutas reales de integración (H0, 17/12/2026):** `src/assets/images/{barra,fachada,interior,terraza,carta,ambiente}/<archivo>`; el pipeline de imágenes de Astro (ver <https://docs.astro.build/en/guides/images/>) permitirá optimización y formatos modernos cuando se usen en secciones. GLB en `public/media/models/{tortilla,cartel}/`; el vídeo interior pendiente irá en `public/media/videos/` cuando lo entregue el propietario. El estado real de cada asset se mantiene en `docs/ASSETS_INVENTORY.md`; los estados «Pendiente/Condicional» de la tabla de §6 reflejan la validación del brief de GEN-8 y no se reabren en H0.
 
 ### 6.1 Ampliación fotográfica para la dirección de motion (aprobada el 10/11/2026)
 
@@ -294,4 +298,5 @@ El sitio Eatbu (<https://cafeteria-boulevard.eatbu.com/?lang=es>) se usa **solo 
 - [x] Modos real frente a conceptual y nota Eatbu, sin migrar datos ni fotos sin derechos.
 - [x] Motion Direction / Scroll Experience documentada: principios, hero cinematográfico, scroll storytelling, galería interactiva y bloque carbón, ritmo por secciones, storyboard de 4 momentos, matriz de efectos/fallback, tecnologías con límites y riesgos (§4).
 - [x] Ampliación fotográfica para motion (§6.1): 4 variantes independientes por asset, interiores sin personas, originales de alta resolución con zonas seguras, continuidad del hero; skills locales verificadas (§0).
-- [ ] Actualizar estados de assets y secciones cuando lleguen las fotos reales (4 variantes por asset) y el vídeo ambiental si se aprueba (fase posterior del roadmap).
+- [x] H0 (GEN-118, 17/12/2026): banco multimedia autorizado incorporado y reconciliado en `docs/ASSETS_INVENTORY.md` (39 imágenes únicas + 4 GLB; 21 copias exactas excluidas); camiseta 3D descartada; sin póster independiente de tortilla; cartel disponible por asignar; orden H0 → H1 → resto en `ROADMAP.md`.
+- [ ] Pendiente de H0/H4: recibir y validar el vídeo `boulevard-interior-camarero-sirviendo.mp4` y confirmar con el propietario la procedencia por archivo y los derechos de imagen antes de publicar fotos o vídeo.
