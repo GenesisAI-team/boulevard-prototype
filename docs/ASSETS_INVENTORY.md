@@ -23,93 +23,112 @@
 
 | Concepto | Cantidad | Peso (MB decimales) |
 | --- | ---: | ---: |
-| Imágenes únicas incorporadas (`src/assets/images/`) | 39 | 92,30 MB |
+| Imágenes únicas incorporadas (`src/assets/images/`, WebP optimizado) | 39 | 9,26 MB |
 | Copias exactas `-copia` excluidas (conservadas en `Candidatas`) | 21 | — |
 | Modelos GLB incorporados (`public/media/models/`) | 4 | 5,43 MB |
 | Vídeo interior (pendiente de entrega) | 0 | — |
-| **Total incorporado al repositorio (43 archivos)** | **43** | **97,73 MB** |
+| **Total incorporado al repositorio (43 archivos)** | **43** | **14,69 MB** |
 
 - **Assets mínimos de la issue (22):** los **3 GLB** están cubiertos (tortilla mobile, tortilla desktop y cartel, este en dos variantes optimizadas mobile/desktop); las **18 imágenes** están cubiertas (4 principales + 11 de carta + 3 de ambiente, con las correspondencias de §1); el **vídeo (1)** está pendiente de entrega → **21 de 22 mínimos presentes**, 1 pendiente documentado (no se oculta).
 - **Variantes adicionales incorporadas:** 21 imágenes extra (variantes de barra, fachada, interior, carta y los detalles de ambiente ampliados) + 1 GLB de cartel extra respecto al identificador único original. Total de imágenes = 18 mínimas + 21 adicionales = 39.
-- **Peso y límites GitHub:** el archivo más pesado es `boulevard-detalle-ambiente-comedor-desktop.jpg` (3.285.517 B ≈ 3,29 MB), muy por debajo del límite duro de 100 MB por archivo. Total del banco ≈ 97,73 MB, dentro de lo razonable para GitHub sin LFS; no se activa LFS, servicios ni coste nuevo. Las imágenes de `src/assets/images` las procesará Astro (`Image`/`Picture`) cuando se usen en secciones; los GLB van en `public/media/models` (no se cargan en build).
-- **Integridad:** 39/39 imágenes decodifican correctamente; formato real (PNG/JPG) coincide con la extensión; 0 hashes duplicados entre las 39 únicas; originales de `Candidatas`/`Downloads` sin modificar.
+- **Peso y límites GitHub:** imágenes optimizadas a WebP (calidad 82, lado mayor máx. 2400 px) → **9,26 MB frente a 92,30 MB** de los originales en `Candidatas` (−90,0 %). La imagen más pesada es `boulevard-detalle-ambiente-comedor-desktop.webp` (533.910 B ≈ 0,53 MB); el archivo más pesado del repo es `tortilla-desktop-balanced.glb` (1,68 MB), muy por debajo del límite duro de 100 MB por archivo. Total del banco ≈ 14,69 MB, dentro de lo razonable para GitHub sin LFS; no se activa LFS, servicios ni coste nuevo. Los originales sin recomprimir se conservan en `Candidatas`. Astro (`Image`/`Picture`) podrá generar formatos responsive (AVIF/WebP) cuando se usen las imágenes en secciones; los GLB van en `public/media/models` (no se cargan en build).
+- **Integridad:** 39/39 imágenes WebP decodifican correctamente; 0 hashes duplicados entre las 39 únicas; originales de `Candidatas`/`Downloads` sin modificar.
 
 ## 3. Imágenes incorporadas (39)
 
 Todas: **permisos** = uso web autorizado por el propietario (17/12/2026); **estado de validación** = verificado (formato real, dimensiones, decodificación, SHA-256 distinto); **ruta** = `src/assets/images/<categoría>/<archivo>`. Tamaños en MB decimales (1 MB = 1.000.000 B).
 
-### 3.1 Barra (`src/assets/images/barra/`, 2 archivos, 5,51 MB)
+### 3.1 Barra (`src/assets/images/barra/`, 2 archivos, 0,34 MB)
 
 | Identificador | Archivo final | Nombre original | Tipo | Dimensiones | Tamaño | Variante / relación | Procedencia (indicio) | Issue destino |
 | --- | --- | --- | --- | --- | ---: | --- | --- | --- |
-| `boulevard-barra-dueno-tortilla` | `boulevard-barra-dueno-tortilla.jpg` | `Boulevard_restaurant_gastronomic…_80c6cf9e_2K.jpg` | JPG | 2752×1536 | 2,78 MB | Principal (mínimo) | Indicio IA/generado (nombre de origen); confirmar | GEN-67 (H3) |
-| `boulevard-barra-dueno-tortilla-02` | `boulevard-barra-dueno-tortilla-02.jpg` | `Gastronomic_portrait_in_restaura…_75514610_2K.jpg` | JPG | 2752×1536 | 2,73 MB | Variante 02 | Indicio IA/generado (nombre de origen); confirmar | GEN-67 (H3) |
+| `boulevard-barra-dueno-tortilla` | `boulevard-barra-dueno-tortilla.webp` | `Boulevard_restaurant_gastronomic…_80c6cf9e_2K.jpg` | WebP | 2400×1340 | 0,17 MB | Principal (mínimo) | Indicio IA/generado (nombre de origen); confirmar | GEN-67 (H3) |
+| `boulevard-barra-dueno-tortilla-02` | `boulevard-barra-dueno-tortilla-02.webp` | `Gastronomic_portrait_in_restaura…_75514610_2K.jpg` | WebP | 2400×1340 | 0,17 MB | Variante 02 | Indicio IA/generado (nombre de origen); confirmar | GEN-67 (H3) |
 
-### 3.2 Fachada (`src/assets/images/fachada/`, 2 archivos, 5,23 MB)
-
-| Identificador | Archivo final | Nombre original | Tipo | Dimensiones | Tamaño | Variante / relación | Procedencia (indicio) | Issue destino |
-| --- | --- | --- | --- | --- | ---: | --- | --- | --- |
-| `boulevard-fachada` | `boulevard-fachada.jpg` | `Fachada_y_interior_de_restaurante_1237f043.jpg` | JPG | 2720×1530 | 2,74 MB | Principal (mínimo) | Indicio IA/generado (nombre de origen); confirmar | GEN-69 (H5) |
-| `boulevard-fachada-02` | `boulevard-fachada-02.jpg` | `boulevard-fachada-nuevos-angulos-v04_-_copia.png_d6915ee1.jpg` | JPG | 2496×1664 | 2,49 MB | Variante 02 | Sin determinar; confirmar | GEN-69 (H5) |
-
-### 3.3 Interior (`src/assets/images/interior/`, 8 archivos, 16,38 MB)
+### 3.2 Fachada (`src/assets/images/fachada/`, 2 archivos, 0,87 MB)
 
 | Identificador | Archivo final | Nombre original | Tipo | Dimensiones | Tamaño | Variante / relación | Procedencia (indicio) | Issue destino |
 | --- | --- | --- | --- | --- | ---: | --- | --- | --- |
-| `boulevard-interior` | `boulevard-interior.png` | `Modern Café Bar with Warm Lighting.png` | PNG | 1672×941 | 2,18 MB | Principal (mínimo) | Indicio IA/generado (nombre de origen); confirmar | GEN-68 (H4) |
-| `boulevard-interior-02` | `boulevard-interior-02.png` | `interior-mobile1.png` | PNG | 1122×1402 | 2,14 MB | Variante 02 (vertical) | Sin determinar; confirmar | GEN-68 (H4) |
-| `boulevard-interior-03` | `boulevard-interior-03.png` | `Modern Café Bar with Pastry Display.png` | PNG | 1448×1086 | 2,61 MB | Variante 03 | Indicio IA/generado (nombre de origen); confirmar | GEN-68 (H4) |
-| `boulevard-interior-04` | `boulevard-interior-04.jpg` | `ChatGPT_Image_Nov_2,_2026,_40329c6c.jpg` | JPG | 2720×1530 | 2,39 MB | Variante 04 | **IA — ChatGPT** (nombre original) | GEN-68 (H4) |
-| `boulevard-interior-05` | `boulevard-interior-05.jpg` | `image.png_de1e95fe.jpg` | JPG | 2720×1530 | 1,84 MB | Variante 05 | Sin determinar; confirmar | GEN-68 (H4) |
-| `boulevard-interior-06` | `boulevard-interior-06.jpg` | `image.png_e35218cd.jpg` | JPG | 2474×1664 | 1,64 MB | Variante 06 | Sin determinar; confirmar | GEN-68 (H4) |
-| `boulevard-interior-07` | `boulevard-interior-07.jpg` | `imagen_1c7c6e67_2K.jpg` | JPG | 2752×1536 | 2,75 MB | Variante 07 | Sin determinar; confirmar | GEN-68 (H4) |
-| `boulevard-interior-panaderia` | `boulevard-interior-panaderia.jpg` | `Interior_bar_photography_transfo…_0419a447.jpg` | JPG | 1376×768 | 0,83 MB | Variante de ambiente (interior de panadería/obrador; sin rótulo Boulevard visible) | Sin determinar; confirmar | GEN-68 (H4) |
+| `boulevard-fachada` | `boulevard-fachada.webp` | `Fachada_y_interior_de_restaurante_1237f043.jpg` | WebP | 2400×1350 | 0,42 MB | Principal (mínimo) | Indicio IA/generado (nombre de origen); confirmar | GEN-69 (H5) |
+| `boulevard-fachada-02` | `boulevard-fachada-02.webp` | `boulevard-fachada-nuevos-angulos-v04_-_copia.png_d6915ee1.jpg` | WebP | 2400×1600 | 0,45 MB | Variante 02 | Sin determinar; confirmar | GEN-69 (H5) |
 
-### 3.4 Terraza (`src/assets/images/terraza/`, 1 archivo, 2,40 MB)
+### 3.3 Interior (`src/assets/images/interior/`, 8 archivos, 1,51 MB)
 
 | Identificador | Archivo final | Nombre original | Tipo | Dimensiones | Tamaño | Variante / relación | Procedencia (indicio) | Issue destino |
 | --- | --- | --- | --- | --- | ---: | --- | --- | --- |
-| `boulevard-terraza` | `boulevard-terraza.png` | `Boulevard Café_ Coffee and Warmth.png` | PNG | 1536×1024 | 2,40 MB | Principal (mínimo) | Indicio IA/generado (nombre de origen); confirmar | GEN-69 (H5) |
+| `boulevard-interior` | `boulevard-interior.webp` | `Modern Café Bar with Warm Lighting.png` | WebP | 1672×941 | 0,15 MB | Principal (mínimo) | Indicio IA/generado (nombre de origen); confirmar | GEN-68 (H4) |
+| `boulevard-interior-02` | `boulevard-interior-02.webp` | `interior-mobile1.png` | WebP | 1122×1402 | 0,14 MB | Variante 02 (vertical) | Sin determinar; confirmar | GEN-68 (H4) |
+| `boulevard-interior-03` | `boulevard-interior-03.webp` | `Modern Café Bar with Pastry Display.png` | WebP | 1448×1086 | 0,27 MB | Variante 03 | Indicio IA/generado (nombre de origen); confirmar | GEN-68 (H4) |
+| `boulevard-interior-04` | `boulevard-interior-04.webp` | `ChatGPT_Image_Nov_2,_2026,_40329c6c.jpg` | WebP | 2400×1350 | 0,23 MB | Variante 04 | **IA — ChatGPT** (nombre original) | GEN-68 (H4) |
+| `boulevard-interior-05` | `boulevard-interior-05.webp` | `image.png_de1e95fe.jpg` | WebP | 2400×1350 | 0,11 MB | Variante 05 | Sin determinar; confirmar | GEN-68 (H4) |
+| `boulevard-interior-06` | `boulevard-interior-06.webp` | `image.png_e35218cd.jpg` | WebP | 2400×1614 | 0,13 MB | Variante 06 | Sin determinar; confirmar | GEN-68 (H4) |
+| `boulevard-interior-07` | `boulevard-interior-07.webp` | `imagen_1c7c6e67_2K.jpg` | WebP | 2400×1340 | 0,35 MB | Variante 07 | Sin determinar; confirmar | GEN-68 (H4) |
+| `boulevard-interior-panaderia` | `boulevard-interior-panaderia.webp` | `Interior_bar_photography_transfo…_0419a447.jpg` | WebP | 1376×768 | 0,13 MB | Variante de ambiente (interior de panadería/obrador; sin rótulo Boulevard visible) | Sin determinar; confirmar | GEN-68 (H4) |
 
-### 3.5 Carta (`src/assets/images/carta/`, 17 archivos, 39,19 MB)
+### 3.4 Terraza (`src/assets/images/terraza/`, 1 archivo, 0,21 MB)
 
 | Identificador | Archivo final | Nombre original | Tipo | Dimensiones | Tamaño | Variante / relación | Procedencia (indicio) | Issue destino |
 | --- | --- | --- | --- | --- | ---: | --- | --- | --- |
-| `boulevard-carta-hamburguesa-01` | `boulevard-carta-hamburguesa-01.png` | `ChatGPT Image Nov 2, 2026, 04_01_30 PM.png` | PNG | 1536×1024 | 2,34 MB | Mínimo | **IA — ChatGPT** (nombre original) | GEN-70 (H6) |
-| `boulevard-carta-hamburguesa-02` | `boulevard-carta-hamburguesa-02.png` | `ChatGPT Image Nov 2, 2026, 04_01_37 PM.png` | PNG | 1122×1402 | 2,43 MB | Mínimo | **IA — ChatGPT** (nombre original) | GEN-70 (H6) |
-| `boulevard-carta-hamburguesa-03` | `boulevard-carta-hamburguesa-03.png` | `Gourmet Burger and Golden Wedges.png` | PNG | 1122×1402 | 2,31 MB | Variante adicional | Indicio IA/generado (nombre de origen); confirmar | GEN-70 (H6) |
-| `boulevard-carta-desayuno-cafe` | `boulevard-carta-desayuno-cafe.png` | `Cozy Boulevard Café Breakfast(1).png` | PNG | 1122×1402 | 2,38 MB | Mínimo | Indicio IA/generado (nombre de origen); confirmar | GEN-70 (H6) |
-| `boulevard-carta-desayuno-cafe-02` | `boulevard-carta-desayuno-cafe-02.png` | `boulevard-gastronomia-02-dos-cafes.png` | PNG | 1122×1402 | 1,99 MB | Variante 02 | Sin determinar; confirmar | GEN-70 (H6) |
-| `boulevard-carta-desayuno-vermut` | `boulevard-carta-desayuno-vermut.png` | `boulevard-gastronomia-05-tortilla-y-refrescos.png` | PNG | 1122×1402 | 2,11 MB | Mínimo | Sin determinar; confirmar | GEN-70 (H6) |
-| `boulevard-carta-empanadillas-vermut` | `boulevard-carta-empanadillas-vermut.png` | `boulevard-gastronomia-03-tapa-y-bebidas.png` | PNG | 1122×1402 | 2,22 MB | Variante adicional | Sin determinar; confirmar | GEN-70 (H6) |
-| `boulevard-carta-ensalada-queso-plancha` | `boulevard-carta-ensalada-queso-plancha.png` | `ChatGPT Image Nov 2, 2026, 04_01_55 PM.png` | PNG | 1122×1402 | 2,42 MB | Variante adicional | **IA — ChatGPT** (nombre original) | GEN-70 (H6) |
-| `boulevard-carta-pincho-moruno` | `boulevard-carta-pincho-moruno.png` | `ChatGPT Image Nov 2, 2026, 04_01_23 PM.png` | PNG | 1536×1024 | 2,35 MB | Mínimo → **`boulevard-carta-tapa-oreja`** | **IA — ChatGPT** (nombre original) | GEN-70 (H6) |
-| `boulevard-carta-pinchos-comida-vermut` | `boulevard-carta-pinchos-comida-vermut.png` | `boulevard-gastronomia-04-pintxo-y-bebidas.png` | PNG | 1122×1402 | 2,31 MB | Mínimo | Sin determinar; confirmar | GEN-70 (H6) |
-| `boulevard-carta-pisto-pollo` | `boulevard-carta-pisto-pollo.png` | `ChatGPT Image Nov 2, 2026, 04_01_46 PM.png` | PNG | 1122×1402 | 2,42 MB | Variante adicional | **IA — ChatGPT** (nombre original) | GEN-70 (H6) |
-| `boulevard-carta-plato-huevos-patatas-croqueta` | `boulevard-carta-plato-huevos-patatas-croqueta.png` | `ChatGPT Image Nov 2, 2026, 04_01_05 PM.png` | PNG | 1536×1024 | 2,44 MB | Mínimo → **`boulevard-carta-pincho-croqueta`** | **IA — ChatGPT** (nombre original) | GEN-70 (H6) |
-| `boulevard-carta-plato-huevos-patatas-croqueta-02` | `boulevard-carta-plato-huevos-patatas-croqueta-02.png` | `Creamy Eggs, Fries, and Croquette.png` | PNG | 1536×1024 | 2,33 MB | Variante 02 | Indicio IA/generado (nombre de origen); confirmar | GEN-70 (H6) |
-| `boulevard-carta-plato-solomillo` | `boulevard-carta-plato-solomillo.png` | `ChatGPT Image Nov 2, 2026, 04_00_56 PM.png` | PNG | 1536×1024 | 2,39 MB | Mínimo | **IA — ChatGPT** (nombre original) | GEN-70 (H6) |
-| `boulevard-carta-plato-tortellini` | `boulevard-carta-plato-tortellini.png` | `Creamy Tortellini at Boulevard Café.png` | PNG | 1122×1402 | 2,03 MB | Mínimo → **`boulevard-carta-plato-espaguetis`** | Indicio IA/generado (nombre de origen); confirmar | GEN-70 (H6) |
-| `boulevard-carta-sarten` | `boulevard-carta-sarten.png` | `ChatGPT Image Nov 2, 2026, 04_01_14 PM.png` | PNG | 1536×1024 | 2,47 MB | Mínimo | **IA — ChatGPT** (nombre original) | GEN-70 (H6) |
-| `boulevard-carta-cazuela` | `boulevard-carta-cazuela.png` | `Cozy Boulevard Café Feast.png` | PNG | 1122×1402 | 2,26 MB | Mínimo | Indicio IA/generado (nombre de origen); confirmar | GEN-70 (H6) |
+| `boulevard-terraza` | `boulevard-terraza.webp` | `Boulevard Café_ Coffee and Warmth.png` | WebP | 1536×1024 | 0,21 MB | Principal (mínimo) | Indicio IA/generado (nombre de origen); confirmar | GEN-69 (H5) |
+
+### 3.5 Carta (`src/assets/images/carta/`, 17 archivos, 2,80 MB)
+
+| Identificador | Archivo final | Nombre original | Tipo | Dimensiones | Tamaño | Variante / relación | Procedencia (indicio) | Issue destino |
+| --- | --- | --- | --- | --- | ---: | --- | --- | --- |
+| `boulevard-carta-hamburguesa-01` | `boulevard-carta-hamburguesa-01.webp` | `ChatGPT Image Nov 2, 2026, 04_01_30 PM.png` | WebP | 1536×1024 | 0,18 MB | Mínimo | **IA — ChatGPT** (nombre original) | GEN-70 (H6) |
+| `boulevard-carta-hamburguesa-02` | `boulevard-carta-hamburguesa-02.webp` | `ChatGPT Image Nov 2, 2026, 04_01_37 PM.png` | WebP | 1122×1402 | 0,18 MB | Mínimo | **IA — ChatGPT** (nombre original) | GEN-70 (H6) |
+| `boulevard-carta-hamburguesa-03` | `boulevard-carta-hamburguesa-03.webp` | `Gourmet Burger and Golden Wedges.png` | WebP | 1122×1402 | 0,16 MB | Variante adicional | Indicio IA/generado (nombre de origen); confirmar | GEN-70 (H6) |
+| `boulevard-carta-desayuno-cafe` | `boulevard-carta-desayuno-cafe.webp` | `Cozy Boulevard Café Breakfast(1).png` | WebP | 1122×1402 | 0,17 MB | Mínimo | Indicio IA/generado (nombre de origen); confirmar | GEN-70 (H6) |
+| `boulevard-carta-desayuno-cafe-02` | `boulevard-carta-desayuno-cafe-02.webp` | `boulevard-gastronomia-02-dos-cafes.png` | WebP | 1122×1402 | 0,10 MB | Variante 02 | Sin determinar; confirmar | GEN-70 (H6) |
+| `boulevard-carta-desayuno-vermut` | `boulevard-carta-desayuno-vermut.webp` | `boulevard-gastronomia-05-tortilla-y-refrescos.png` | WebP | 1122×1402 | 0,14 MB | Mínimo | Sin determinar; confirmar | GEN-70 (H6) |
+| `boulevard-carta-empanadillas-vermut` | `boulevard-carta-empanadillas-vermut.webp` | `boulevard-gastronomia-03-tapa-y-bebidas.png` | WebP | 1122×1402 | 0,15 MB | Variante adicional | Sin determinar; confirmar | GEN-70 (H6) |
+| `boulevard-carta-ensalada-queso-plancha` | `boulevard-carta-ensalada-queso-plancha.webp` | `ChatGPT Image Nov 2, 2026, 04_01_55 PM.png` | WebP | 1122×1402 | 0,19 MB | Variante adicional | **IA — ChatGPT** (nombre original) | GEN-70 (H6) |
+| `boulevard-carta-pincho-moruno` | `boulevard-carta-pincho-moruno.webp` | `ChatGPT Image Nov 2, 2026, 04_01_23 PM.png` | WebP | 1536×1024 | 0,17 MB | Mínimo → **`boulevard-carta-tapa-oreja`** | **IA — ChatGPT** (nombre original) | GEN-70 (H6) |
+| `boulevard-carta-pinchos-comida-vermut` | `boulevard-carta-pinchos-comida-vermut.webp` | `boulevard-gastronomia-04-pintxo-y-bebidas.png` | WebP | 1122×1402 | 0,16 MB | Mínimo | Sin determinar; confirmar | GEN-70 (H6) |
+| `boulevard-carta-pisto-pollo` | `boulevard-carta-pisto-pollo.webp` | `ChatGPT Image Nov 2, 2026, 04_01_46 PM.png` | WebP | 1122×1402 | 0,20 MB | Variante adicional | **IA — ChatGPT** (nombre original) | GEN-70 (H6) |
+| `boulevard-carta-plato-huevos-patatas-croqueta` | `boulevard-carta-plato-huevos-patatas-croqueta.webp` | `ChatGPT Image Nov 2, 2026, 04_01_05 PM.png` | WebP | 1536×1024 | 0,19 MB | Mínimo → **`boulevard-carta-pincho-croqueta`** | **IA — ChatGPT** (nombre original) | GEN-70 (H6) |
+| `boulevard-carta-plato-huevos-patatas-croqueta-02` | `boulevard-carta-plato-huevos-patatas-croqueta-02.webp` | `Creamy Eggs, Fries, and Croquette.png` | WebP | 1536×1024 | 0,18 MB | Variante 02 | Indicio IA/generado (nombre de origen); confirmar | GEN-70 (H6) |
+| `boulevard-carta-plato-solomillo` | `boulevard-carta-plato-solomillo.webp` | `ChatGPT Image Nov 2, 2026, 04_00_56 PM.png` | WebP | 1536×1024 | 0,18 MB | Mínimo | **IA — ChatGPT** (nombre original) | GEN-70 (H6) |
+| `boulevard-carta-plato-tortellini` | `boulevard-carta-plato-tortellini.webp` | `Creamy Tortellini at Boulevard Café.png` | WebP | 1122×1402 | 0,11 MB | Mínimo → **`boulevard-carta-plato-espaguetis`** | Indicio IA/generado (nombre de origen); confirmar | GEN-70 (H6) |
+| `boulevard-carta-sarten` | `boulevard-carta-sarten.webp` | `ChatGPT Image Nov 2, 2026, 04_01_14 PM.png` | WebP | 1536×1024 | 0,19 MB | Mínimo | **IA — ChatGPT** (nombre original) | GEN-70 (H6) |
+| `boulevard-carta-cazuela` | `boulevard-carta-cazuela.webp` | `Cozy Boulevard Café Feast.png` | WebP | 1122×1402 | 0,14 MB | Mínimo | Indicio IA/generado (nombre de origen); confirmar | GEN-70 (H6) |
 
 **Notas heredadas del inventario original (criterios de identificación):** `boulevard-carta-desayuno-vermut` se asigna a la imagen de tortilla con dos bebidas oscuras con hielo y limón, interpretadas como vermut; `boulevard-carta-pinchos-comida-vermut` se asigna a la imagen de pincho/bikini con cerveza y vermut; `boulevard-interior-panaderia` se identificó como interior de panadería/obrador, sin rótulo Boulevard visible.
 
-### 3.6 Ambiente (`src/assets/images/ambiente/`, 9 archivos, 23,60 MB)
+### 3.6 Ambiente (`src/assets/images/ambiente/`, 9 archivos, 3,53 MB)
 
 | Identificador | Archivo final | Nombre original | Tipo | Dimensiones | Tamaño | Variante / relación | Procedencia (indicio) | Issue destino |
 | --- | --- | --- | --- | --- | ---: | --- | --- | --- |
-| `boulevard-detalle-ambiente-01` | `boulevard-detalle-ambiente-comedor-desktop.jpg` | `boulevard-detalle-ambiente1-desktop.jpg` | JPG | 2336×1752 | 3,29 MB | Mínimo (escena comedor, desktop) | Sin determinar; confirmar | GEN-70 (H6) |
-| `boulevard-detalle-ambiente-comedor-mobile` | `boulevard-detalle-ambiente-comedor-mobile.jpg` | `boulevard-detalle-ambiente1-mobile.jpg` | JPG | 1530×2720 | 3,25 MB | Variante mobile de la escena comedor | Sin determinar; confirmar | GEN-70 (H6) |
-| `boulevard-detalle-ambiente-02` | `boulevard-detalle-ambiente-barra-desktop.jpg` | `boulevard-detalle-ambiente2-desktop.jpg` | JPG | 2720×1530 | 2,88 MB | Mínimo (escena barra, desktop) | Sin determinar; confirmar | GEN-70 (H6) |
-| `boulevard-detalle-ambiente-barra-mobile` | `boulevard-detalle-ambiente-barra-mobile.jpg` | `boulevard-detalle-ambiente2-mobile.jpg` | JPG | 1530×2720 | 2,65 MB | Variante mobile de la escena barra | Sin determinar; confirmar | GEN-70 (H6) |
-| `boulevard-detalle-ambiente-03` | `boulevard-detalle-ambiente-terraza-dia-desktop.jpg` | `boulevard-detalle-ambiente3-desktop.jpg` | JPG | 1547×1530 | 1,39 MB | Mínimo (escena terraza día, desktop) | Sin determinar; confirmar | GEN-70 (H6) |
-| `boulevard-detalle-ambiente-terraza-dia-mobile` | `boulevard-detalle-ambiente-terraza-dia-mobile.jpg` | `boulevard-detalle-ambiente3-mobile.jpg` | JPG | 1530×2720 | 3,12 MB | Variante mobile de la escena terraza día | Sin determinar; confirmar | GEN-70 (H6) |
-| `boulevard-detalle-ambiente-comedor-02` | `boulevard-detalle-ambiente-comedor-02.jpg` | `image.png_64407357.jpg` | JPG | 1530×2720 | 3,13 MB | Variante adicional (segunda toma vertical del comedor) | Sin determinar; confirmar | GEN-70 (H6) |
-| `boulevard-detalle-ambiente-terraza-noche` | `boulevard-detalle-ambiente-terraza-noche.jpg` | `image.png_d0644fad.jpg` | JPG | 1901×1530 | 1,29 MB | Variante adicional (terraza nocturna horizontal) | Sin determinar; confirmar | GEN-70 (H6) |
-| `boulevard-detalle-ambiente-terraza-noche-02` | `boulevard-detalle-ambiente-terraza-noche-02.jpg` | `image.png_f0f8810c.jpg` | JPG | 1752×2336 | 2,61 MB | Variante adicional (terraza nocturna vertical) | Sin determinar; confirmar | GEN-70 (H6) |
+| `boulevard-detalle-ambiente-01` | `boulevard-detalle-ambiente-comedor-desktop.webp` | `boulevard-detalle-ambiente1-desktop.jpg` | WebP | 2336×1752 | 0,53 MB | Mínimo (escena comedor, desktop) | Sin determinar; confirmar | GEN-70 (H6) |
+| `boulevard-detalle-ambiente-comedor-mobile` | `boulevard-detalle-ambiente-comedor-mobile.webp` | `boulevard-detalle-ambiente1-mobile.jpg` | WebP | 1350×2400 | 0,39 MB | Variante mobile de la escena comedor | Sin determinar; confirmar | GEN-70 (H6) |
+| `boulevard-detalle-ambiente-02` | `boulevard-detalle-ambiente-barra-desktop.webp` | `boulevard-detalle-ambiente2-desktop.jpg` | WebP | 2400×1350 | 0,38 MB | Mínimo (escena barra, desktop) | Sin determinar; confirmar | GEN-70 (H6) |
+| `boulevard-detalle-ambiente-barra-mobile` | `boulevard-detalle-ambiente-barra-mobile.webp` | `boulevard-detalle-ambiente2-mobile.jpg` | WebP | 1350×2400 | 0,30 MB | Variante mobile de la escena barra | Sin determinar; confirmar | GEN-70 (H6) |
+| `boulevard-detalle-ambiente-03` | `boulevard-detalle-ambiente-terraza-dia-desktop.webp` | `boulevard-detalle-ambiente3-desktop.jpg` | WebP | 1547×1530 | 0,39 MB | Mínimo (escena terraza día, desktop) | Sin determinar; confirmar | GEN-70 (H6) |
+| `boulevard-detalle-ambiente-terraza-dia-mobile` | `boulevard-detalle-ambiente-terraza-dia-mobile.webp` | `boulevard-detalle-ambiente3-mobile.jpg` | WebP | 1350×2400 | 0,44 MB | Variante mobile de la escena terraza día | Sin determinar; confirmar | GEN-70 (H6) |
+| `boulevard-detalle-ambiente-comedor-02` | `boulevard-detalle-ambiente-comedor-02.webp` | `image.png_64407357.jpg` | WebP | 1350×2400 | 0,42 MB | Variante adicional (segunda toma vertical del comedor) | Sin determinar; confirmar | GEN-70 (H6) |
+| `boulevard-detalle-ambiente-terraza-noche` | `boulevard-detalle-ambiente-terraza-noche.webp` | `image.png_d0644fad.jpg` | WebP | 1901×1530 | 0,32 MB | Variante adicional (terraza nocturna horizontal) | Sin determinar; confirmar | GEN-70 (H6) |
+| `boulevard-detalle-ambiente-terraza-noche-02` | `boulevard-detalle-ambiente-terraza-noche-02.webp` | `image.png_f0f8810c.jpg` | WebP | 1752×2336 | 0,35 MB | Variante adicional (terraza nocturna vertical) | Sin determinar; confirmar | GEN-70 (H6) |
 
 **Correspondencia de los 3 mínimos de ambiente:** se asignan a las escenas `ambiente1/2/3-desktop` del inventario original (comedor, barra y terraza de día). Las variantes mobile y las tomas extra (`comedor-02`, `terraza-noche`, `terraza-noche-02`) son adicionales.
+
+### 3.7 Optimización para web (17/12/2026)
+
+Las 39 imágenes de `src/assets/images/` se sustituyeron por copias optimizadas **WebP** generadas en local con `sharp` desde los originales de `Candidatas` (que no se modifican). Configuración: WebP calidad 82, effort 6, lado mayor máximo 2400 px sin ampliar, orientación EXIF aplicada y metadatos eliminados. No hay recortes, regeneración ni cambios de contenido; los nombres base se conservan y solo cambia la extensión a `.webp`. Las tablas de §3.1–§3.6 muestran ya las dimensiones y pesos finales en el repositorio.
+
+| Categoría | Archivos | Original (MB) | WebP (MB) | Reducción |
+| --- | ---: | ---: | ---: | ---: |
+| Barra | 2 | 5,51 | 0,34 | −93,8 % |
+| Fachada | 2 | 5,23 | 0,87 | −83,4 % |
+| Interior | 8 | 16,38 | 1,51 | −90,8 % |
+| Terraza | 1 | 2,40 | 0,21 | −91,4 % |
+| Carta | 17 | 39,19 | 2,80 | −92,9 % |
+| Ambiente | 9 | 23,60 | 3,53 | −85,0 % |
+| **Total** | **39** | **92,30** | **9,26** | **−90,0 %** |
+
+- **Calidad:** cada WebP se comparó contra el original reescalado al mismo tamaño (LANCZOS): **SSIM medio 0,95696** (mín. 0,94306) y **PSNR medio 37,60 dB** (mín. 34,31 dB). Las diferencias son de compresión/resolución, no de contenido; la revisión visual final se hará al montar las secciones en H1/H2. Si se necesita más calidad, los originales permiten regenerar con `QUALITY=85` o `MAX_SIDE` mayor.
+- **Trazabilidad e informes locales:** `C:\Users\jeffe\.ai3d\outputs\boulevard-optimized\reports\image-optimization.json` (bytes, dimensiones y reducción por archivo) e `image-quality.json` (SSIM/PSNR por archivo).
+- **Script local reutilizable:** `C:\Users\jeffe\.ai3d\tools\glb-optimize\optimize-images.mjs` (variables de entorno `MAX_SIDE` y `QUALITY`; lee de `Candidatas` y escribe en `src/assets/images`; fuera del repo).
+- **Originales:** se conservan intactos en `C:\Users\jeffe\Pictures\BOULEVARD\Candidatas` (formato y peso originales).
 
 ## 4. Modelos GLB (4 archivos, 5,43 MB)
 
@@ -155,12 +174,13 @@ Listado de copias excluidas (nombre en `Candidatas`): `boulevard-carta-cazuela-c
 - [ ] **Cartel:** definir su sección/uso en una fase posterior (GEN-66 o la que corresponda); no se asigna funcionalidad en H0.
 - [ ] **Personas en imágenes:** varias fotos de ambiente/comedor/barra/terraza muestran clientes y personal; el brief (§6.1) pedía interiores/barra/fachada/terraza sin personas en las fotos finales. Se registra para revisión de diseño en H4/H6, sin alterar archivos en H0.
 - [ ] **Permisos de terceros / derechos de imagen:** confirmar antes de publicar (especialmente en imágenes con personas y en las marcadas como IA).
-- [ ] **Optimización de imágenes:** las 39 imágenes se incorporan con su peso original (sin recomprimir); Astro las transformará al usarlas. Si en H1+ se decide optimizar el archivo fuente, hacerlo sin destruir originales.
+- [x] **Optimización de imágenes (17/12/2026):** 39 imágenes en WebP q82 (lado mayor máx. 2400 px) → 9,26 MB (−90,0 % respecto a 92,30 MB); originales intactos en `Candidatas`; pendiente revisión visual final al integrar secciones en H1+.
+- [ ] **Revisión visual de las imágenes optimizadas** al montar las secciones (H1/H2/H6): confirmar que la calidad WebP q82 es suficiente en cada uso; si no, regenerar desde los originales con otra calidad/tamaño.
 - [ ] **Vídeo excluido:** no incorporar `Tortilla_española_rotating_on_plate_594f192d.mp4` ni los renders `3D\*.png`; no crear póster independiente de tortilla.
 
 ## 7. Trazabilidad de esta incorporación
 
 - **Rama:** `chore/GEN-118-incorporar-assets-media` (creada desde `rewrite/astro-v2`).
-- **Archivos incorporados:** 39 imágenes en `src/assets/images/{barra,fachada,interior,terraza,carta,ambiente}/` y 4 GLB en `public/media/models/{tortilla,cartel}/`. Sin cambios de código, componentes, animaciones, configuración ni dependencias. `main`, producción, preview y `noindex` intactos.
+- **Archivos incorporados:** 39 imágenes WebP optimizadas en `src/assets/images/{barra,fachada,interior,terraza,carta,ambiente}/` y 4 GLB en `public/media/models/{tortilla,cartel}/`. Sin cambios de código, componentes, animaciones, configuración ni dependencias. `main`, producción, preview y `noindex` intactos.
 - **Documentos actualizados:** `docs/ASSETS_INVENTORY.md` (este archivo), `docs/DESIGN_BRIEF.md` (estado H0 e inventario), `ROADMAP.md` (orden H0 → H1 → resto y estado real de assets).
 - **Validación:** ver resultados reales reportados en la PR/issue (typecheck, lint, test:run, test:e2e, build; inventario contra `git diff --stat`; comprobación de rutas y ausencia de temporales/secretos).
