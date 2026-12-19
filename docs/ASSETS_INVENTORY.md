@@ -11,7 +11,7 @@
 - **Permisos:** uso en la web de Boulevard autorizado por el propietario para todo el material de `Candidatas` (17/12/2026). El origen/permisos de terceros siguen pendientes de confirmación por archivo.
 - **GLB tortilla:** se incorporan las variantes `balanced` seleccionadas en CNT-2 (`tortilla-mobile-balanced.glb` y `tortilla-desktop-balanced.glb`).
 - **GLB cartel:** el propietario indicó que `boulevard-3d-cartel-20k.glb` es la variante **mobile** y `boulevard-3d-cartel-100k.glb` la **desktop**, y que debían optimizarse a pesos similares a la pareja de tortilla. Origen en `Downloads`, optimización realizada en local siguiendo el pipeline y presupuesto de **CNT-2** (ver §4). Uso/sección: **disponible por asignar** (no se le asigna funcionalidad).
-- **Vídeo:** `boulevard-interior-camarero-sirviendo.mp4` **pendiente de entrega por el propietario** (lo aportará en el siguiente turno, tras la compresión del cartel). No se localizó en `Candidatas` ni en `Downloads`; el único vídeo de tortilla encontrado (`Tortilla_española_rotating_on_plate_594f192d.mp4`) es una exclusión expresa de la issue y **no se incorpora**.
+- **Vídeo:** `boulevard-interior-camarero-sirviendo.mp4` **entregado por el propietario el 19/12/2026** en `C:\Users\jeffe\Pictures\BOULEVARD\Candidatas\` (8.577.751 B), validado e incorporado en `public/media/videos/`. Uso web autorizado por el propietario junto con la entrega (extiende la autorización general del 17/12/2026). El único vídeo de tortilla encontrado (`Tortilla_española_rotating_on_plate_594f192d.mp4`) es una exclusión expresa de la issue y **no se incorpora**.
 - **Duplicados:** las **21 copias exactas** con sufijo `-copia` de `Candidatas` **se excluyen del repositorio** (se conservan intactas en la carpeta original y se registran en §5).
 - **Correspondencia de 3 IDs de carta sin archivo con nombre propio** (confirmada por el propietario):
   - `boulevard-carta-tapa-oreja` → `boulevard-carta-pincho-moruno.png`
@@ -26,13 +26,13 @@
 | Imágenes únicas incorporadas (`src/assets/images/`, AVIF optimizado por uso) | 39 | 3,06 MB |
 | Copias exactas `-copia` excluidas (conservadas en `Candidatas`) | 21 | — |
 | Modelos GLB incorporados (`public/media/models/`) | 4 | 5,43 MB |
-| Vídeo interior (pendiente de entrega) | 0 | — |
-| **Total incorporado al repositorio (43 archivos)** | **43** | **8,49 MB** |
+| Vídeo interior incorporado (`public/media/videos/`) | 1 | 8,58 MB |
+| **Total incorporado al repositorio (44 archivos)** | **44** | **17,07 MB** |
 
-- **Assets mínimos de la issue (22):** los **3 GLB** están cubiertos (tortilla mobile, tortilla desktop y cartel, este en dos variantes optimizadas mobile/desktop); las **18 imágenes** están cubiertas (4 principales + 11 de carta + 3 de ambiente, con las correspondencias de §1); el **vídeo (1)** está pendiente de entrega → **21 de 22 mínimos presentes**, 1 pendiente documentado (no se oculta).
+- **Assets mínimos de la issue (22):** **22 de 22 presentes y verificados** — los **3 GLB** (tortilla mobile, tortilla desktop y cartel, este en dos variantes optimizadas mobile/desktop), las **18 imágenes** (4 principales + 11 de carta + 3 de ambiente, con las correspondencias de §1) y el **vídeo interior (1)** incorporado el 19/12/2026.
 - **Variantes adicionales incorporadas:** 21 imágenes extra (variantes de barra, fachada, interior, carta y los detalles de ambiente ampliados) + 1 GLB de cartel extra respecto al identificador único original. Total de imágenes = 18 mínimas + 21 adicionales = 39.
-- **Peso y límites GitHub:** imágenes optimizadas a **AVIF** con presupuesto por uso (hero, artículo/galería y tarjetas; ver §3.7) → **3,06 MB frente a 92,30 MB** de los originales en `Candidatas` (−96,7 %). La imagen más pesada es `boulevard-fachada.avif` (149.867 B ≈ 0,15 MB); el archivo más pesado del repo es `tortilla-desktop-balanced.glb` (1,68 MB), muy por debajo del límite duro de 100 MB por archivo. Total del banco ≈ 8,49 MB, dentro de lo razonable para GitHub sin LFS; no se activa LFS, servicios ni coste nuevo. Los originales sin recomprimir se conservan en `Candidatas`. Astro (`Image`/`Picture`) podrá generar formatos responsive a partir de estos AVIF cuando se usen las imágenes en secciones; los GLB van en `public/media/models` (no se cargan en build).
-- **Integridad:** 39/39 imágenes AVIF decodifican correctamente; 0 hashes duplicados entre las 39 únicas; originales de `Candidatas`/`Downloads` sin modificar.
+- **Peso y límites GitHub:** imágenes optimizadas a **AVIF** con presupuesto por uso (hero, artículo/galería y tarjetas; ver §3.7) → **3,06 MB frente a 92,30 MB** de los originales en `Candidatas` (−96,7 %). La imagen más pesada es `boulevard-fachada.avif` (149.867 B ≈ 0,15 MB); el **archivo más pesado del repo es el vídeo** `boulevard-interior-camarero-sirviendo.mp4` (8,58 MB), seguido de `tortilla-desktop-balanced.glb` (1,68 MB), ambos muy por debajo del límite duro de 100 MB por archivo. Total del banco ≈ **17,07 MB**, dentro de lo razonable para GitHub sin LFS; no se activa LFS, servicios ni coste nuevo. Los originales sin recomprimir se conservan en `Candidatas`. Astro (`Image`/`Picture`) podrá generar formatos responsive a partir de estos AVIF cuando se usen las imágenes en secciones; los GLB van en `public/media/models` y el vídeo en `public/media/videos` (no se cargan en build).
+- **Integridad:** 39/39 imágenes AVIF decodifican correctamente; el vídeo MP4 decodifica de principio a fin sin errores (ffmpeg exit 0, 217 fotogramas); 0 hashes duplicados entre las 39 imágenes únicas; originales de `Candidatas`/`Downloads` sin modificar.
 
 ## 3. Imágenes incorporadas (39)
 
@@ -143,7 +143,7 @@ La calidad se eligió automáticamente por archivo (rango 49–85) bajando resol
 - **Script local reutilizable:** `C:\Users\jeffe\.ai3d\tools\glb-optimize\optimize-images.mjs` (perfiles y presupuestos en `TIERS`; lee de `Candidatas` y escribe en `src/assets/images`; fuera del repo).
 - **Originales:** se conservan intactos en `C:\Users\jeffe\Pictures\BOULEVARD\Candidatas` (formato y peso originales) para regenerar con otro perfil si hiciera falta.
 
-## 4. Modelos GLB (4 archivos, 5,43 MB)
+## 4. Modelos GLB y vídeo (5 archivos, 14,01 MB)
 
 Ruta en el repositorio: `public/media/models/`. Copias locales de trabajo y entregables de optimización en `C:\Users\jeffe\.ai3d\outputs\boulevard-optimized\`. Originales **no modificados** (hashes en `.ai3d\outputs\boulevard-optimized\inputs\baseline-hashes.json`).
 
@@ -168,6 +168,29 @@ El propietario indicó: `boulevard-3d-cartel-20k.glb` → variante **mobile**; `
 - **Script reutilizable:** `C:\Users\jeffe\.ai3d\tools\glb-optimize\build.mjs` y `verify.mjs` admiten ahora `--profile cartel-mobile|cartel-desktop` y `--asset cartel` además de los perfiles de tortilla (cambio local en `.ai3d`, fuera del repo).
 - **Dependencias:** cada GLB es autocontenido (texturas embebidas, sin dependencias externas). No se añade código de carga en H0.
 
+### 4.3 Vídeo interior (H4 · GEN-68)
+
+| Campo | Valor |
+| --- | --- |
+| Identificador / archivo original | `boulevard-interior-camarero-sirviendo.mp4` |
+| Archivo en repo | `public/media/videos/boulevard-interior-camarero-sirviendo.mp4` |
+| Original entregado | `C:\Users\jeffe\Pictures\BOULEVARD\Candidatas\boulevard-interior-camarero-sirviendo.mp4` (intacto) |
+| Tipo / contenedor | MP4 (`ftyp isom`, compatible `isomiso2avc1mp41`), faststart: `moov` antes de `mdat` |
+| Vídeo | H.264 High (`avc1.640020`), yuv420p, 1280×720, 24 fps, 217 fotogramas, 7,43 Mbps |
+| Audio | AAC LC (`mp4a.40.2`), estéreo, 48 kHz, 128 kbps |
+| Duración | 9,04 s |
+| Peso | 8.577.751 B (8,58 MB) |
+| Bitrate total | 7,59 Mbps |
+| SHA-256 | `b86c9ac5622dc3dcccab2f894e944697efff8b581580b05f026ce2276b34cf12` |
+| Metadatos | solo `encoder=Lavf58.76.100`; sin tags personales |
+| Permisos | uso web autorizado por el propietario (entrega 19/12/2026) |
+| Validación | **Verificado**: códec/navegador compatibles (H.264/AAC en MP4), decodificación completa sin errores (ffmpeg exit 0); fotogramas revisados: camarero sirviendo vino tinto en la barra, con tortillas y bocadillos en el mostrador |
+| Issue destino | GEN-68 (H4) — no se reproduce ni integra en H0 |
+
+- **Peso:** 8,58 MB para 9 s (7,59 Mbps) es pesado para carga web; en H0 se incorpora **sin recomprimir** para conservar la calidad entregada. En H4 (GEN-68) decidir compresión no destructiva (p. ej. H.264 con CRF más alto, AV1/WebM o HLS por segmentos), carga diferida y póster (puede extraerse del propio MP4); el original queda en `Candidatas` y en el repo.
+- **Sin póster independiente:** no se solicita ni incorpora en H0; no confundir con el póster de tortilla descartado (H2 usará el GLB como fallback).
+- Los vídeos excluidos (`Tortilla_española_rotating_on_plate_594f192d.mp4`, etc.) no se incorporan.
+
 ## 5. Duplicados exactos excluidos (21) y trazabilidad
 
 El inventario original verificó por MD5 que los 21 archivos con ` - copia` / `-copy` eran idénticos byte a byte a su original. **Decisión del propietario (17/12/2026):** no se commitean al repositorio; se conservan sin tocar en `C:\Users\jeffe\Pictures\BOULEVARD\Candidatas\`.
@@ -178,11 +201,12 @@ Listado de copias excluidas (nombre en `Candidatas`): `boulevard-carta-cazuela-c
 - El original indicaba que `Candidatas` estaba vacía y que las imágenes estaban en la raíz de `BOULEVARD`; el 17/12/2026 las 60 imágenes y `ASSETS_INVENTORY.md` están en `Candidatas` (más 2 GLB). Se conserva el inventario original junto a los archivos.
 - El original hablaba de «12 assets obligatorios de esta carpeta» y daba 3 IDs de carta por cubiertos sin archivo; el propietario confirmó la correspondencia registrada en §1.
 - `boulevard-merch-camiseta-negra.png` (mencionado en el inventario del 12/12) no está presente y está descartado por la issue. No se solicita.
-- El inventario original no incluía los GLB de cartel ni el vídeo; el cartel se ha optimizado e incorporado (2 variantes), el vídeo sigue pendiente de entrega.
+- El inventario original no incluía los GLB de cartel ni el vídeo; el cartel se ha optimizado e incorporado (2 variantes) y el vídeo interior se entregó el 19/12/2026, se validó y se incorporó en `public/media/videos/`.
 
 ## 6. Pendientes y observaciones (no bloquean la incorporación, sí el cierre)
 
-- [ ] **Vídeo** `boulevard-interior-camarero-sirviendo.mp4`: pendiente de entrega por el propietario; al recibirlo se validará extensión/códec/duración/peso y se incorporará en `public/media/videos/` (o la ruta que corresponda) actualizando este inventario. Hasta entonces **el mínimo 22 no está completo**.
+- [x] **Vídeo** `boulevard-interior-camarero-sirviendo.mp4` (entrega 19/12/2026): validado (H.264 High/AAC, 1280×720, 24 fps, 9,04 s, faststart, hash y decodificación completos) e incorporado en `public/media/videos/`; **mínimo 22/22 completo**.
+- [ ] **Vídeo — optimización web (H4/GEN-68):** pesa 8,58 MB (7,59 Mbps) para 9,04 s; estudiar compresión no destructiva, carga diferida y póster del vídeo antes de publicarlo. No se recomprime en H0.
 - [ ] **Procedencia por archivo:** confirmar con el propietario qué imágenes son fotografía real del local, cuáles edición fiel con IA y cuáles conceptuales/ilustrativas (la web no debe presentar como real nada generado; §7 del brief).
 - [ ] **Cartel:** definir su sección/uso en una fase posterior (GEN-66 o la que corresponda); no se asigna funcionalidad en H0.
 - [ ] **Personas en imágenes:** varias fotos de ambiente/comedor/barra/terraza muestran clientes y personal; el brief (§6.1) pedía interiores/barra/fachada/terraza sin personas en las fotos finales. Se registra para revisión de diseño en H4/H6, sin alterar archivos en H0.
@@ -194,6 +218,6 @@ Listado de copias excluidas (nombre en `Candidatas`): `boulevard-carta-cazuela-c
 ## 7. Trazabilidad de esta incorporación
 
 - **Rama:** `chore/GEN-118-incorporar-assets-media` (creada desde `rewrite/astro-v2`).
-- **Archivos incorporados:** 39 imágenes AVIF optimizadas en `src/assets/images/{barra,fachada,interior,terraza,carta,ambiente}/` y 4 GLB en `public/media/models/{tortilla,cartel}/`. Sin cambios de código, componentes, animaciones, configuración ni dependencias. `main`, producción, preview y `noindex` intactos.
+- **Archivos incorporados:** 39 imágenes AVIF optimizadas en `src/assets/images/{barra,fachada,interior,terraza,carta,ambiente}/`, 4 GLB en `public/media/models/{tortilla,cartel}/` y 1 vídeo en `public/media/videos/`. Sin cambios de código, componentes, animaciones, configuración ni dependencias. `main`, producción, preview y `noindex` intactos.
 - **Documentos actualizados:** `docs/ASSETS_INVENTORY.md` (este archivo), `docs/DESIGN_BRIEF.md` (estado H0 e inventario), `ROADMAP.md` (orden H0 → H1 → resto y estado real de assets).
 - **Validación:** ver resultados reales reportados en la PR/issue (typecheck, lint, test:run, test:e2e, build; inventario contra `git diff --stat`; comprobación de rutas y ausencia de temporales/secretos).
