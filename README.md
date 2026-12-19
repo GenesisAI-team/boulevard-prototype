@@ -35,14 +35,38 @@ npm run test:e2e    # playwright: build previo no incluido, usa preview si está
 
 Nota: `test:e2e` espera el `preview` en el puerto 4321. Si no está activo, arráncalo con `npm run build && npm run preview` en otra terminal (o deja que Playwright lo lance con su `webServer`).
 
+## Flujo de Git
+
+`main` es la rama predeterminada y sirve la web React en producción. `develop` integra Astro y es la base de cada issue. Incluso si el checkout inicial solo contiene `main`, obtén la referencia remota de integración completa.
+
+Ejemplo para una nueva rama de GEN-60. Comprueba primero que el árbol está limpio y adapta el nombre a la issue.
+
+```bash
+git status --short --branch
+git fetch origin refs/heads/develop:refs/remotes/origin/develop
+git ls-remote --exit-code origin refs/heads/develop
+git rev-parse origin/develop
+```
+
+Si los dos SHA difieren, vuelve a obtener la referencia y comprueba la base antes de seguir. Si la rama de trabajo ya existe, revisa su historial y retómala sin recrearla.
+
+```bash
+git switch --no-track -c feat/GEN-60-home-estructura-visual-boulevard origin/develop
+git rev-parse HEAD origin/develop
+```
+
+Los dos SHA deben coincidir al crear la rama. Tras implementar, validar y hacer commit, publica la rama y abre la PR con destino explícito.
+
+```bash
+git push -u origin HEAD
+gh pr create --base develop --head "$(git branch --show-current)"
+```
+
+El job `validation` se ejecuta en cada PR a `develop` o `main` y al integrar cambios en `develop`. Comprueba la preview de Vercel sin indexación y resuelve las conversaciones. El responsable revisa y fusiona manualmente las PR de issue, preferiblemente con squash.
+
 ## Despliegue
 
-- **Producción sigue en `main`** (Vercel). No tocar durante la reconstrucción.
-- Branch base para todo el trabajo Astro: `rewrite/astro-v2` (rama de integración).
-- Preview Vercel potencial (futuro): apuntada a `rewrite/astro-v2` o sus PRs, con URL independiente; nunca sustituye la web pública.
-- **El PR final `rewrite/astro-v2 -> main` requiere autorización expresa del usuario.**
-
-Ver `AGENTS.md` para la estrategia de ramas completa y las reglas para agentes (OpenCode/Codex).
+Las previews de Astro deben permanecer separadas del dominio de producción. Solo GEN-71, con autorización expresa, abre la PR de lanzamiento de `develop` a `main`. Se prefiere un commit de fusión para conservar el historial de integración. Consulta [AGENTS.md](AGENTS.md) para las reglas de agentes.
 
 ## Estado
 

@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [rewrite/astro-v2, "feat/**", "fix/**", "chore/**"]
+    branches: [develop]
   pull_request:
-    branches: [rewrite/astro-v2]
+    branches: [develop, main]
 
 jobs:
   validation:
