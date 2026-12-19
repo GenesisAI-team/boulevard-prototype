@@ -56,8 +56,9 @@ Principio: no crear directorios vacíos ni abstracción por adelantado; nuevos d
 ## Reglas de convivencia con producción
 
 - `main` = producción Vercel (React), intacta durante la reconstrucción, salvo hotfix puntuales evaluados manualmente.
-- `rewrite/astro-v2` = integración de la nueva web; PRs de issue apuntan a ella.
-- Lanzamiento futuro = un único PR `rewrite/astro-v2 -> main`, **solo con autorización expresa del usuario**.
+- `develop` integra Astro. Cada issue parte del último `origin/develop` verificado y se entrega en una PR hacia `develop` con preview independiente. Ver [flujo de Git](../README.md#flujo-de-git).
+- Las dos ramas permanentes requieren PR y resolución de conversaciones. El responsable conserva el control del merge. CI valida PR hacia ambas y pushes a `develop`.
+- El lanzamiento de GEN-71 se realiza mediante una PR de `develop` a `main` con autorización expresa y commit de fusión.
 
 ## Datos comerciales pendientes de verificar (inventario)
 

@@ -10,24 +10,18 @@ Guía para agentes de código (OpenCode, Codex, etc.) trabajando en este reposit
 
 ## Estrategia de ramas (obligatoria)
 
-```
-main                      # producción Vercel (web actual React). INTACTO.
-└── rewrite/astro-v2      # rama de integración de la nueva web Astro
-    └── feat|fix|chore/GEN-ID-descripcion   # una rama por issue, derivada de astro-v2
-```
-
-- Nunca editar `main` desde aquí, salvo hotfix explícitamente aprobado y con evaluación manual de si aplica también a Astro (o viceversa): no mezclar bases.
-- Todas las ramas de la nueva web **se crean desde `rewrite/astro-v2`**; sus PR **siempre apuntan a `rewrite/astro-v2`**, nunca a `main`.
-- Frases fijas: `feat/`, `fix/`, `chore/` + ID Linear + descripción corta en kebab-case. Ej: `chore/GEN-5-reinicio-astro-boulevard`.
-- Evitar varias ramas/issues activas simultáneamente por el mismo agente (riesgo de conflicto/rebase).
-- **El PR final `rewrite/astro-v2 -> main` solo se ejecutará con autorización expresa del usuario.** Nunca fusionar ni desplegar a producción por iniciativa propia.
-- Despliegue: la preview/staging de Astro (si se configura) usa `rewrite/astro-v2` o sus PRs con URL independiente; producción sigue ligada a `main` (Vercel).
+- `main` es la rama predeterminada y mantiene la producción de Vercel. Un checkout inicial en `main` no determina la base de trabajo.
+- `develop` integra Astro. Antes de editar, comprueba el estado del checkout y sigue el [flujo de Git del README](README.md#flujo-de-git). Obtén explícitamente `refs/heads/develop` y verifica que el SHA de `origin/develop` coincide con el remoto y con el inicio de la nueva rama.
+- Crea una rama temporal por issue desde `origin/develop`. Usa `feat/`, `fix/`, `chore/`, `refactor/` o `docs/` seguido de `GEN-ID-descripcion` en kebab-case. Evita varias issues simultáneas en el mismo checkout.
+- Abre la PR con base explícita `develop`. Verifica CI y la preview sin indexación. Resuelve las conversaciones pendientes antes de la revisión humana. Se prefiere squash al integrar cada issue.
+- Solo el responsable fusiona las PR. No hagas push directo ni forzado a las ramas permanentes. Un hotfix de producción requiere permiso expreso y evaluar su aplicación en Astro.
+- El lanzamiento de GEN-71 requiere autorización expresa para abrir la PR `develop` → `main`, revisión y merge manual mediante commit de fusión. No despliegues por iniciativa propia.
 
 ## Flujo de trabajo con Linear
 
 1. Antes de empezar: mover issue a **In Progress** (`linear_save_issue state=In Progress`).
 2. Durante: comentarios de avance por fases en la issue.
-3. Al cerrar: push de la rama, PR con base `rewrite/astro-v2`, adjuntar PR a la issue, comentario final con resultados de validación.
+3. Al entregar, publica la rama temporal, abre la PR hacia `develop`, vincúlala en Linear y registra resultados y omisiones. Pasa la issue a **In Review**.
 4. El estado final de la issue lo revisa el humano al cerrar el PR.
 
 ## Validaciones mínimas antes de PR
@@ -41,7 +35,7 @@ npm run test:e2e    # requiere chromium instalado con npx playwright install
 npm run build
 ```
 
-Todas en verde, sin warnings ignorados, PR listo. El CI de GitHub revalida sobre Node 22.22.2 (22.x LTS; Astro 7 exige ≥22.22.0).
+Todas en verde, sin warnings ignorados, PR listo. GitHub Actions ejecuta `validation` en Node 22.22.2 para PR hacia `develop` y `main`, y para cada push a `develop`.
 
 ## Reglas de contenido (críticas)
 

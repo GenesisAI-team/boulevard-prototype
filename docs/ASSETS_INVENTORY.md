@@ -1,6 +1,6 @@
 # BOULEVARD — Inventario consolidado de assets multimedia (H0 · GEN-118)
 
-**Fecha:** 2026-12-19 (ampliación de la issue el 19/12/2026) · **Issue:** GEN-118 (H0) · **Rama:** `chore/GEN-118-incorporar-assets-media` → PR #3 a `rewrite/astro-v2`
+**Fecha:** 2026-12-19 (ampliación de la issue el 19/12/2026) · **Issue:** GEN-118 (H0) · **Rama:** `chore/GEN-118-incorporar-assets-media` → [PR #3](https://github.com/GenesisAI-team/boulevard-prototype/pull/3) fusionada antes del renombrado de la rama de integración a `develop`
 **Fuente original:** `C:\Users\jeffe\Pictures\BOULEVARD\Candidatas\ASSETS_INVENTORY.md` (renombrado previo del propietario) y archivos físicos de esa misma carpeta. Este documento es la **fuente única** del inventario en el repositorio; conserva las notas útiles del original y lo reconcilia con los archivos reales.
 
 > **Aviso de procedencia:** el propietario ha autorizado el uso del material, pero **no se ha confirmado archivo a archivo el origen** (fotografía real, edición fiel o generación IA). Los nombres originales indican generación/edición con IA en varios casos. Ninguna imagen debe presentarse como fotografía documental del local hasta confirmación expresa; la columna «Procedencia» recoge solo el indicio disponible y queda pendiente de validación.
@@ -266,7 +266,7 @@ Listado de copias excluidas (nombre en `Candidatas`): `boulevard-carta-cazuela-c
 
 ## 7. Trazabilidad de esta incorporación
 
-- **Rama:** `chore/GEN-118-incorporar-assets-media` (creada desde `rewrite/astro-v2`) · **PR #3** (abierta, actualizada con la ampliación del 19/12/2026).
+- **Rama:** `chore/GEN-118-incorporar-assets-media` (creada desde `rewrite/astro-v2`) · **PR #3** fusionada el 19/12/2026 en `3e956a6`. GEN-125 conserva ese historial en `develop`.
 - **Archivos incorporados:** **47 archivos (22,49 MB)**: 39 imágenes AVIF optimizadas en `src/assets/images/{barra,fachada,interior,terraza,carta,ambiente}/`, 6 GLB en `public/media/models/{tortilla,cartel,cana}/` y 2 vídeos en `public/media/videos/`. Sin cambios de código, componentes, animaciones, configuración ni dependencias. `main`, producción, preview y `noindex` intactos.
 - **Documentos actualizados:** `docs/ASSETS_INVENTORY.md` (este archivo), `docs/DESIGN_BRIEF.md` (estado H0 ampliado e inventario), `ROADMAP.md` (orden H0 → H1 → H2 → H3 → H4 → H4.1 → H5 → H6 → resto, estado real de assets) y descripción/comentarios de GEN-118 en Linear.
 - **Ampliación GEN-118 (19/12/2026):** 22/25 → **25/25 identificadores**; +2 GLB caña +1 vídeo caña; 44 → 47 archivos; pesos 17,07 → 22,49 MB; cartel asignado a GEN-70; caña a GEN-68/GEN-124; dos vídeos (vino y caña).
