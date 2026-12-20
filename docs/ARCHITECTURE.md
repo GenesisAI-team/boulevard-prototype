@@ -53,6 +53,10 @@ docs/            este documento
 
 Principio: no crear directorios vacíos ni abstracción por adelantado; nuevos directorios entran con su primera pieza real.
 
+## Hero 3D · GEN-66
+
+Astro sirve la figura estática y activa el módulo Three.js de forma progresiva. El [contrato del Hero](HERO_3D.md) documenta la vista reutilizable, el ciclo de vida, los parámetros de pose para GEN-67 y la evidencia de navegador.
+
 ## Reglas de convivencia con producción
 
 - `main` = producción Vercel (React), intacta durante la reconstrucción, salvo hotfix puntuales evaluados manualmente.

@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 
+test.use({ reducedMotion: "reduce" });
+
 const sectionIds = [
   "hero", "barra", "fachada", "interior", "terraza", "carta", "ambiente", "visitanos",
 ];
@@ -44,6 +46,11 @@ test("el menú móvil funciona con teclado, sin JS y con movimiento reducido", a
     reducedMotion: "reduce",
   });
   await page.goto("/");
+
+  const poster = page.getByRole("img", { name: "Tortilla rellena sobre un plato negro" });
+  await expect(poster).toBeVisible();
+  expect(await poster.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  await expect(page.locator("canvas")).toHaveCount(0);
 
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Saltar al contenido" })).toBeFocused();

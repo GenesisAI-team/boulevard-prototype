@@ -289,3 +289,8 @@ Se sirven los AVIF del banco autorizado de GEN-118. Las referencias señalan en 
 | Detalle | `interior/boulevard-interior-03.avif`. Las tomas de ambiente con personas quedan para revisión. |
 
 El HTML incluye dimensiones intrínsecas, prioridad para la imagen de Hero y carga diferida para el resto. Ambos vídeos, los modelos y las demás variantes permanecen inventariados para fases posteriores.
+
+
+## 9. Hero 3D H2 · GEN-66
+
+El Hero utiliza las dos variantes balanced de §4.1 según el ancho inicial de la pantalla. Su fallback de 960 × 800 es una derivación del GLB desktop, renderizada con la cámara y la iluminación del Hero. Se sirve desde `src/assets/images/hero/tortilla-poster.webp`, pesa 50.498 B y sustituye en Hero a la referencia de GEN-60. Los [parámetros, reproducción y capturas](HERO_3D.md) documentan la relación visual con los GLB del inventario.
