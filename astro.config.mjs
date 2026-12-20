@@ -6,5 +6,8 @@ export default defineConfig({
   output: 'static',
   vite: {
     plugins: [tailwindcss()],
+    build: {
+      rolldownOptions: { output: { comments: { legal: true } } },
+    },
   },
 });

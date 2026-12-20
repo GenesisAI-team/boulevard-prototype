@@ -1,6 +1,5 @@
 ---
-import EditorialImage from "./EditorialImage.astro";
-import image from "../assets/images/carta/boulevard-carta-desayuno-vermut.avif";
+import poster from "../assets/images/hero/tortilla-poster.webp";
 ---
 
 <section id="hero" aria-labelledby="hero-title">
@@ -16,11 +15,18 @@ import image from "../assets/images/carta/boulevard-carta-desayuno-vermut.avif";
       </div>
     </div>
     <figure class="hero-figure">
-      <EditorialImage src={image} alt="Porciones de tortilla y dos vasos con hielo en una mesa" priority />
+      <boulevard-tortilla data-state="poster">
+        <img src={poster.src} width={poster.width} height={poster.height} fetchpriority="high"
+          alt="Tortilla rellena sobre un plato negro" />
+      </boulevard-tortilla>
       <figcaption class="media-note">Imagen de referencia</figcaption>
     </figure>
   </div>
 </section>
+
+<script>
+  import "../lib/tortilla-element";
+</script>
 
 <style>
   section {
@@ -30,7 +36,7 @@ import image from "../assets/images/carta/boulevard-carta-desayuno-vermut.avif";
 
   .hero-layout {
     display: grid;
-    gap: clamp(2.5rem, 6vw, 6rem);
+    gap: clamp(1.75rem, 5vw, 5rem);
     padding-block: clamp(2.75rem, 6vw, 6rem) clamp(2rem, 4vw, 4rem);
   }
 
@@ -47,11 +53,34 @@ import image from "../assets/images/carta/boulevard-carta-desayuno-vermut.avif";
 
   .hero-figure { position: relative; }
 
-  .hero-figure :global(img) {
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    object-position: center 61%;
+  boulevard-tortilla {
+    display: block;
+    position: relative;
+    aspect-ratio: 6 / 5;
+    isolation: isolate;
+    background:
+      radial-gradient(ellipse at 50% 32%, var(--color-blanco-roto), transparent 78%),
+      var(--color-crema);
   }
+
+  boulevard-tortilla::before {
+    content: "";
+    position: absolute;
+    inset: 62% 18% 16%;
+    background: radial-gradient(ellipse, #5c3a2a3b, transparent 70%);
+    pointer-events: none;
+  }
+
+  boulevard-tortilla img,
+  boulevard-tortilla :global(canvas) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  boulevard-tortilla :global(canvas) { pointer-events: none; }
+  boulevard-tortilla[data-state="ready"] img { opacity: 0; }
 
   .hero-figure::before {
     content: "";
@@ -61,11 +90,15 @@ import image from "../assets/images/carta/boulevard-carta-desayuno-vermut.avif";
     pointer-events: none;
   }
 
+  @media (max-width: 30rem) {
+    .hero-layout { padding-block-start: 2rem; gap: 1.25rem; }
+    h1 { margin-block: .55rem .95rem; }
+  }
+
   @media (min-width: 48rem) {
-    .hero-layout { grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); }
+    .hero-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr); }
     h1 { font-size: clamp(3.85rem, 8.5vw, 8.1rem); }
     .hero-figure { align-self: center; }
-    .hero-figure :global(img) { aspect-ratio: 4 / 5; }
     .hero-figure::before { inset: -.8rem -.8rem 1.25rem .8rem; }
   }
 </style>
