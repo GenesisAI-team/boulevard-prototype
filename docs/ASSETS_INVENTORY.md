@@ -271,3 +271,21 @@ Listado de copias excluidas (nombre en `Candidatas`): `boulevard-carta-cazuela-c
 - **Documentos actualizados:** `docs/ASSETS_INVENTORY.md` (este archivo), `docs/DESIGN_BRIEF.md` (estado H0 ampliado e inventario), `ROADMAP.md` (orden H0 → H1 → H2 → H3 → H4 → H4.1 → H5 → H6 → resto, estado real de assets) y descripción/comentarios de GEN-118 en Linear.
 - **Ampliación GEN-118 (19/12/2026):** 22/25 → **25/25 identificadores**; +2 GLB caña +1 vídeo caña; 44 → 47 archivos; pesos 17,07 → 22,49 MB; cartel asignado a GEN-70; caña a GEN-68/GEN-124; dos vídeos (vino y caña).
 - **Validación:** ver resultados reales reportados en la PR/issue (typecheck, lint, test:run, test:e2e, build; inventario contra `git diff --stat`; comprobación de rutas y ausencia de temporales/secretos).
+
+## 8. Uso estático en HOME H1 · GEN-60
+
+Se sirven los AVIF del banco autorizado de GEN-118. Las referencias señalan en pantalla que su procedencia documental sigue pendiente. Los nombres de archivo de carta describen la selección del inventario y no acreditan la oferta comercial.
+
+| Asset prioritario de GEN-8 | Uso en la HOME vigente |
+| --- | --- |
+| Hero desktop / mobile de interior | El motivo pasa a Interior. En Hero se reutiliza `carta/boulevard-carta-desayuno-vermut.avif` como referencia gastronómica estática en ambos tamaños. El fallback de tortilla 3D corresponde a H2. |
+| Fachada | `fachada/boulevard-fachada-02.avif` |
+| Barra | `barra/boulevard-barra-dueno-tortilla.avif`. La copia de interfaz describe la escena sin atribuir identidad. |
+| Interior | `interior/boulevard-interior.avif` y `interior/boulevard-interior-07.avif` |
+| Terraza | Placeholder neutro. Las imágenes de terraza revisadas muestran personas. |
+| Desayuno / café | Carta · Café · `carta/boulevard-carta-desayuno-cafe-02.avif` |
+| Pintxo / tortilla | Carta · Pintxos · `carta/boulevard-carta-pinchos-comida-vermut.avif` |
+| Plato destacado | Carta · Platos · `carta/boulevard-carta-plato-tortellini.avif` |
+| Detalle | `interior/boulevard-interior-03.avif`. Las tomas de ambiente con personas quedan para revisión. |
+
+El HTML incluye dimensiones intrínsecas, prioridad para la imagen de Hero y carga diferida para el resto. Ambos vídeos, los modelos y las demás variantes permanecen inventariados para fases posteriores.

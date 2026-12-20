@@ -1,0 +1,73 @@
+---
+import SiteNav from "./SiteNav.astro";
+---
+
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="site-header">
+  <div class="shell header-layout">
+    <a class="wordmark" href="#hero" aria-label="Boulevard, inicio">Boulevard</a>
+    <div class="desktop-nav"><SiteNav /></div>
+    <details class="mobile-nav">
+      <summary>Menú <span aria-hidden="true"></span></summary>
+      <SiteNav />
+    </details>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    background: var(--color-blanco-roto);
+    border-bottom: 1px solid var(--color-linea);
+  }
+
+  .header-layout { position: relative; }
+
+  .wordmark {
+    position: absolute;
+    top: 2.25rem;
+    transform: translateY(-50%);
+  }
+
+  .desktop-nav { display: none; }
+
+  .mobile-nav[open] { padding-bottom: .75rem; }
+
+  summary {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    margin-left: auto;
+    min-height: 4.5rem;
+    gap: .65rem;
+    padding: .65rem .5rem;
+    cursor: pointer;
+    font-weight: 650;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+
+  summary span {
+    display: block;
+    width: .55rem;
+    height: .55rem;
+    border: solid var(--color-granate);
+    border-width: 0 2px 2px 0;
+    transform: translateY(-2px) rotate(45deg);
+  }
+
+  details[open] summary span { transform: translateY(2px) rotate(225deg); }
+
+  @media (min-width: 48rem) {
+    .header-layout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 4.5rem;
+    }
+
+    .wordmark { position: static; transform: none; }
+    .desktop-nav { display: block; }
+    .mobile-nav { display: none; }
+  }
+</style>

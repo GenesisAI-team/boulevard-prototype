@@ -1,15 +1,36 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import Hero from "../components/Hero.astro";
+import Barra from "../components/Barra.astro";
+import Fachada from "../components/Fachada.astro";
+import Interior from "../components/Interior.astro";
+import Terraza from "../components/Terraza.astro";
+import Carta from "../components/Carta.astro";
+import Ambiente from "../components/Ambiente.astro";
+import SiteFooter from "../components/SiteFooter.astro";
 ---
 
-<Layout>
-  <section class="flex min-h-dvh flex-col items-center justify-center gap-2 text-center px-6">
-    <h1 data-page="home" class="text-3xl font-semibold">
-      Nuevo sitio
-    </h1>
-    <p class="text-neutral-500 max-w-prose">
-      Página base placeholder de la reconstrucción técnica con Astro.
-      El diseño y el contenido comercial se definirán en tareas posteriores.
-    </p>
+<Layout title="Boulevard" description="Vista previa de Boulevard. Recorre la barra, los espacios del local y el avance de la carta.">
+  <SiteHeader slot="header" />
+  <Hero />
+  <Barra />
+  <Fachada />
+  <Interior />
+  <Terraza />
+  <Carta />
+  <Ambiente />
+  <section id="visitanos" class="visit section-space" aria-labelledby="visit-title">
+    <div class="shell split">
+      <h2 id="visit-title">Visítanos</h2>
+      {/* TODO(VERIFICAR): dirección, horarios y canal de contacto. */}
+      <p class="intro">Dirección, horarios y contacto pendientes de confirmación.</p>
+    </div>
   </section>
+  <SiteFooter slot="footer" />
 </Layout>
+
+<style>
+  .visit { background: var(--color-granate); color: var(--color-blanco-roto); }
+  .visit .split { align-items: center; }
+</style>

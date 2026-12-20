@@ -1,0 +1,23 @@
+---
+import EditorialImage from "./EditorialImage.astro";
+import image from "../assets/images/interior/boulevard-interior-03.avif";
+---
+
+<section id="ambiente" class="section-space" aria-labelledby="ambiente-title">
+  <div class="shell split">
+    <div class="section-copy">
+      <h2 id="ambiente-title">Detalle y ambiente</h2>
+      <p class="intro">La luz del mostrador y las botellas de la barra, de cerca.</p>
+      <a class="text-link" href="#visitanos">Información de visita <span aria-hidden="true">↓</span></a>
+    </div>
+    <figure>
+      <EditorialImage src={image} alt="Vitrina iluminada y estantes con botellas detrás del mostrador" />
+      <figcaption class="media-note">Imagen de referencia</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .split { align-items: center; }
+  .text-link { margin-top: .75rem; }
+</style>

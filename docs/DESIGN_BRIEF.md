@@ -20,6 +20,34 @@
 
 ---
 
+## HOME vigente · GEN-60 (H1)
+
+El 04/12/2026 se aprobó completar primero el recorrido editorial y perfeccionar cada bloque en su propio hito. La ampliación del 19/12/2026 fijó las salidas de Interior y Terraza. Esta estructura sustituye el wireframe de ocho partes de §3 y actualiza la secuencia de §4, conservados como antecedentes de GEN-8. Se mantiene la identidad urbana cálida y el criterio de fidelidad de §7.
+
+| Orden | Bloque y ancla | H1 estática |
+| --- | --- | --- |
+| 1 | Hero · `#hero` | Titular provisional, accesos a Carta y Visítanos, imagen de tortilla de referencia |
+| 2 | Barra · `#barra` | Retrato de referencia con tortilla, sin atribuir identidad |
+| 3 | Fachada · `#fachada` | Vista del acceso, con procedencia pendiente de confirmar |
+| 4 | Interior y experiencia · `#interior` | Galería fotográfica estática y posiciones de servicio de vino y caña |
+| 5 | Terraza · `#terraza` | Composición editorial con alternativa neutra mientras se valida una imagen sin personas |
+| 6 | Nuestra carta · `#carta` | Categorías y muestras ilustrativas del inventario, sin carta comercial definitiva |
+| 7 | Detalle y ambiente · `#ambiente` | Detalle del mostrador y enlace a Visítanos |
+
+El header usa marca textual y navegación por anclas. Visítanos (`#visitanos`) y el footer cierran el recorrido con aviso de preview. Los datos comerciales pendientes se recogen en el [inventario de arquitectura](ARCHITECTURE.md#datos-comerciales-pendientes-de-verificar-inventario).
+
+| Transición futura | Salida en H1 | Entrada en H1 | Hitos |
+| --- | --- | --- | --- |
+| Hero → Barra | Imagen protagonista de `#hero` | Retrato de `#barra` | GEN-66 y GEN-67 |
+| Interior → Terraza | Posiciones `#servicio-vino` y `#servicio-cana` dentro de `#interior`. La caña toma el relevo antes del siguiente bloque | Inicio de `#terraza` | GEN-68, GEN-124 y GEN-69 |
+| Terraza → Carta | Cierre de `#terraza` | Cabecera de `#carta`, punto de entrada para el cartel | GEN-69 y GEN-70 |
+
+Las posiciones indicadas son puntos de composición del HTML estático. El banco audiovisual y sus permisos siguen documentados en [el inventario](ASSETS_INVENTORY.md#8-uso-estático-en-home-h1--gen-60). Fraunces y DM Sans se sirven en WOFF2 variable Latin y Latin Extended, con `font-display: swap` y fallbacks de sistema. Se incorporaron los archivos de Fontsource Variable Fraunces 5.3.2 y DM Sans 5.3.1 junto a sus licencias OFL 1.1, sin dependencia de ejecución.
+
+En Cloud se revisó el catálogo de skills y los directorios disponibles. Se consultaron las referencias públicas de [Frontend Design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md), [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), [GSAP](https://github.com/greensock/gsap-skills) y [Awwwards/Jury](https://github.com/juliobsz/skills). La ejecución de diseño y QA se realizó con el brief, los assets de H0 y el navegador de pruebas del entorno.
+
+---
+
 ## 1. Dirección y personalidad
 
 **Boulevard urbano cálido.** El local es el protagonista y la web se comporta como una buena edición editorial de barrio: tipografía con carácter, espacios claros y amplios, fotografía real de alta calidad y detalles gráficos sobrios. Presenta el negocio tal como es: no recrea una identidad de restaurante de lujo que no corresponde al local.
@@ -94,7 +122,7 @@ Roles de superficie, texto, CTA, focus y estados según el esquema luminoso con 
 
 ---
 
-## 3. HOME — estructura en 8 partes (wireframe textual)
+## 3. HOME — estructura histórica de GEN-8 (8 partes)
 
 Orden fijo, mobile-first. Marcas: ✔ = estructura/propósito **aprobados**; ⏳ = contenido **pendiente de validar** con el titular.
 
@@ -113,7 +141,7 @@ Orden fijo, mobile-first. Marcas: ✔ = estructura/propósito **aprobados**; ⏳
 
 ---
 
-## 4. Motion Direction / Scroll Experience (aprobada como ampliación el 10/11/2026)
+## 4. Motion Direction / Scroll Experience (antecedente aprobado el 10/11/2026)
 
 Evolución del «urbano cálido» hacia una **experiencia con narrativa cinematográfica basada en scroll y fotografía**: el movimiento existe para servir a la fotografía real del local y al recorrido del usuario, nunca como demostración técnica. Este apartado es **solo documental** (no se implementa en GEN-8 ni en esta PR): cada efecto real se aprueba e implementa en su propia issue/PR posterior, empezando por el hero y la sección piloto de scroll storytelling (ver orden en `ROADMAP.md`).
 
