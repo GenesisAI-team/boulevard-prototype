@@ -1,29 +1,66 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("smoke: página base placeholder", () => {
-  test("desktop: la página base renderiza con título y contenido neutro", async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: 1280, height: 720 });
-    await page.goto("/");
+const sectionIds = [
+  "hero", "barra", "fachada", "interior", "terraza", "carta", "ambiente", "visitanos",
+];
 
-    await expect(page.getByRole("heading", { level: 1 })).toContainText(
-      "Nuevo sitio",
-    );
-    await expect(page).toHaveTitle(/Nuevo sitio/);
-    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
-      "content",
-      /Página base placeholder/,
-    );
-  });
+test("la HOME sirve los bloques en orden y mantiene el aviso de preview", async ({ page }) => {
+  await page.goto("/");
 
-  test("mobile: la página base es navegable en viewport móvil", async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page).toHaveTitle(/Boulevard/);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Un lugar para cada momento.");
+  await expect(page.locator("main > section")).toHaveCount(sectionIds.length);
+  for (const [index, id] of sectionIds.entries()) {
+    await expect(page.locator("main > section").nth(index)).toHaveAttribute("id", id);
+  }
+  await expect(page.getByText("Imagen de terraza pendiente")).toBeVisible();
+  await expect(page.getByText(/La carta definitiva/)).toBeVisible();
+  await expect(page.getByText(/Dirección, horarios y contacto/)).toBeVisible();
+  await expect(page.getByRole("contentinfo")).toContainText("Vista previa");
+  await expect(page.locator("video, canvas, model-viewer")).toHaveCount(0);
+
+  await page.getByRole("link", { name: "Ver la carta" }).click();
+  await expect(page).toHaveURL(/#carta$/);
+  await page.getByRole("link", { name: "Volver al inicio" }).click();
+  await expect(page).toHaveURL(/#hero$/);
+});
+
+for (const width of [375, 390, 768, 1280]) {
+  test(`la HOME cabe a ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
 
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(page.locator('[data-page="home"]')).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Visítanos" })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
   });
+}
+
+test("el menú móvil funciona con teclado, sin JS y con movimiento reducido", async ({ browser }) => {
+  const page = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    javaScriptEnabled: false,
+    reducedMotion: "reduce",
+  });
+  await page.goto("/");
+
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Saltar al contenido" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  const menu = page.getByText("Menú", { exact: true });
+  await expect(menu).toBeFocused();
+  await expect(menu).not.toHaveCSS("outline-style", "none");
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("navigation").getByRole("link", { name: "Inicio" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#visitanos$/);
+  await expect(page.getByRole("heading", { name: "Visítanos" })).toBeInViewport();
+  await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
+  await page.close();
 });

@@ -1,0 +1,43 @@
+---
+const links = [
+  { href: "#hero", label: "Inicio" },
+  { href: "#barra", label: "El local" },
+  { href: "#carta", label: "Carta" },
+  { href: "#visitanos", label: "Contacto" },
+];
+---
+
+<nav aria-label="Navegación principal">
+  <ul>
+    {links.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
+  </ul>
+</nav>
+
+<style>
+  nav {
+    background: var(--color-blanco-roto);
+    border: 1px solid var(--color-linea);
+    padding: .45rem .85rem;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: .94rem;
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  a:hover { text-decoration: underline; }
+
+  @media (min-width: 48rem) {
+    nav { border: 0; padding: 0; }
+    ul { display: flex; align-items: center; gap: clamp(1.25rem, 3vw, 2.75rem); }
+    li:last-child a {
+      border: 1px solid var(--color-granate);
+      padding-inline: 1.15rem;
+      border-radius: 2rem;
+    }
+  }
+</style>

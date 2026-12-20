@@ -1,0 +1,31 @@
+---
+import EditorialImage from "./EditorialImage.astro";
+import image from "../assets/images/fachada/boulevard-fachada-02.avif";
+---
+
+<section id="fachada" class="section-space" aria-labelledby="fachada-title">
+  <div class="shell">
+    <div class="editorial-heading">
+      <h2 id="fachada-title">Fachada</h2>
+      <p class="intro">El rótulo y el escaparate marcan la entrada.</p>
+    </div>
+    <figure>
+      <EditorialImage src={image} alt="Entrada acristalada con el nombre Boulevard sobre una fachada de ladrillo" />
+      <figcaption class="media-note">Imagen de referencia</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  section { background: var(--color-blanco-roto); }
+
+  figure :global(img) {
+    aspect-ratio: 6 / 5;
+    object-fit: cover;
+    object-position: center 48%;
+  }
+
+  @media (min-width: 48rem) {
+    figure :global(img) { aspect-ratio: 2.2; }
+  }
+</style>
