@@ -8,15 +8,15 @@
 
 ## 0. Estado de las decisiones
 
-**Aprobadas por el usuario (no se reabren):** estilo **urbano cálido**, editorial contemporáneo y cercano, con fotografía real protagonista (descartada la exploración de tres estilos); estructura de la HOME en 8 partes; dos modos de producción visual (real frente a conceptual); sitio Eatbu solo como referencia a contrastar; paleta y tipografía **iniciales de trabajo** (revisables tras ver las fotos reales; sin abrir un nuevo concurso de estilos).
+**Registro histórico de la aprobación de GEN-8:** estilo **urbano cálido**, editorial contemporáneo y cercano, con fotografía real protagonista (descartada la exploración de tres estilos); estructura de la HOME en 8 partes; dos modos de producción visual (real frente a conceptual); sitio Eatbu solo como referencia a contrastar; paleta y tipografía **iniciales de trabajo** (revisables tras ver las fotos reales; sin abrir un nuevo concurso de estilos).
 
 **Pendientes de validar con el titular** (irán marcadas `TODO(VERIFICAR)` aquí y en código futuro): logo/marca auténtica (por ahora la marca es texto), dirección exacta, teléfono, horarios, carta y precios, testimonios/reseñas, textos definitivos, titular definitivo del hero, CTAs finales, ubicación Pamplona·Rochapea como contexto del hero, permisos y derechos de uso de las fotografías aportadas, forma de trato (tuteo/usted) del tono verbal.
 
 **Registro de skills (requerido por la issue; verificado localmente el 10/11/2026):** se ha comprobado la disponibilidad real de las skills en los entornos locales de este agente (directorios `.agents/skills`, `.claude/skills`, `.codex/skills`, `.cursor`, `.gemini` y `.opencode` del usuario): `frontend-design`, `ui-ux-pro-max`, `GSAP Official Skills` (`greensock/gsap-skills`) y `Awwwards/Jury` (`juliobsz/skills`) **no están disponibles** (verificadas: no). `GOATED UI` tampoco está presente; la issue la define solo como repertorio experimental de ideas, no requisito. Los criterios aprobados de esta issue prevalecen sobre cualquier skill; no se instala ninguna skill ni dependencia por iniciativa del agente.
 
-**Ampliación aprobada hoy (10/11/2026, valores añadidos en esta revisión):** dirección de movimiento «Motion Direction / Scroll Experience» documentada en §4 (principios, hero cinematográfico, scroll storytelling, galería interactiva, sección carbón de contraste, ritmo por secciones, storyboard de 4 momentos, matriz sección/asset/efecto/interacción/fallback, tecnologías con límites y riesgos); ampliado el brief fotográfico para motion (§6.1) manteniendo los 10 assets con 4 variantes independientes por asset. Lo no reescrito en esta revisión (dirección visual, tokens, HOME, responsive e inventario) permanece aprobado tal como estaba.
+**Ampliación aprobada el 10/11/2026 (registro de GEN-8):** dirección de movimiento «Motion Direction / Scroll Experience» documentada en §4 (principios, hero cinematográfico, scroll storytelling, galería interactiva, sección carbón de contraste, ritmo por secciones, storyboard de 4 momentos, matriz sección/asset/efecto/interacción/fallback, tecnologías con límites y riesgos); ampliado el brief fotográfico para motion (§6.1) manteniendo los 10 assets con 4 variantes independientes por asset. En esa revisión seguían aprobadas la dirección visual, los tokens, la HOME, las reglas responsive y el inventario iniciales.
 
-**Actualización H0 (GEN-118; 17/12/2026, ampliada el 19/12/2026):** el banco multimedia autorizado por el propietario ya está incorporado y organizado en el repositorio; el inventario real (39 imágenes únicas AVIF optimizadas para web por uso —3,06 MB—, 6 GLB y 2 vídeos interiores, con permisos, procedencia indiciaria, variantes, exclusiones y pendientes) es `docs/ASSETS_INVENTORY.md`. Estado real: **25/25 identificadores mínimos** y **47 archivos** (39 AVIF + 6 GLB + 2 MP4; 22,49 MB): 5 identificadores GLB/6 archivos (tortilla desktop+mobile, cartel desktop+mobile y caña desktop+mobile), 18 imágenes y 2 vídeos. **Vídeos (separados):** `boulevard-interior-camarero-sirviendo.mp4` (vino; GEN-68, H.264/AAC 1280×720 24 fps 9,04 s 8,58 MB) y `boulevard-interior-camarera-sirviendo-cana.mp4` (caña; GEN-68 → GEN-124, 3,54 s 3,46 MB; fotograma estable de presentación: 84, t=3,500 s). **Caña 3D:** `boulevard-3d-cana-desktop` y `boulevard-3d-cana-mobile` optimizados con CNT-2 (balanced; GEN-68/GEN-124) como **paso previo a Terraza (H4.1)**; limitaciones documentadas: material OPAQUE sin transparencia real y rótulo de terceros **Estrella Galicia** en la textura (pendiente de derecho de uso/sustitución), y vídeo generado/ilustrativo (C2PA de ChatGPT; camiseta «Bokal» y clientes al fondo). **Cartel:** asignado a **GEN-70 (H6)** como **entrada a «Nuestra carta» desde Terraza** (ya no «disponible por asignar»). La camiseta 3D queda descartada (no está en la carpeta); **no hay póster independiente de tortilla** (el fallback accesible de H2 se renderizará del GLB). GEN-125 (H0.1) actualiza el flujo de integración en `develop` antes de la HOME. Orden vigente: **H0 → H0.1 → H1 → H2 → H3 → H4 → H4.1 → H5 → H6 → resto** (ver `ROADMAP.md`). Se conservan la dirección artística, los bloques/secciones y la dirección de movimiento; esta ampliación no reabre secciones ni añade código.
+**Actualización H0 (GEN-118; 17/12/2026, ampliada el 19/12/2026):** el banco multimedia autorizado por el propietario ya está incorporado y organizado en el repositorio; el inventario real (39 imágenes únicas AVIF optimizadas para web por uso —3,06 MB—, 6 GLB y 2 vídeos interiores, con permisos, procedencia indiciaria, variantes, exclusiones y pendientes) es `docs/ASSETS_INVENTORY.md`. Estado real: **25/25 identificadores mínimos** y **47 archivos** (39 AVIF + 6 GLB + 2 MP4; 22,49 MB): 5 identificadores GLB/6 archivos (tortilla desktop+mobile, cartel desktop+mobile y caña desktop+mobile), 18 imágenes y 2 vídeos. **Vídeos (separados):** `boulevard-interior-camarero-sirviendo.mp4` (vino; GEN-68, H.264/AAC 1280×720 24 fps 9,04 s 8,58 MB) y `boulevard-interior-camarera-sirviendo-cana.mp4` (caña; GEN-68 → GEN-124, 3,54 s 3,46 MB; fotograma estable de presentación: 84, t=3,500 s). **Caña 3D:** `boulevard-3d-cana-desktop` y `boulevard-3d-cana-mobile` optimizados con CNT-2 (balanced; GEN-68/GEN-124) como **paso previo a Terraza (H4.1)**; limitaciones documentadas: material OPAQUE sin transparencia real y rótulo de terceros **Estrella Galicia** en la textura (pendiente de derecho de uso/sustitución), y vídeo generado/ilustrativo (C2PA de ChatGPT; camiseta «Bokal» y clientes al fondo). **Cartel:** asignado a **GEN-70 (H6)** como **entrada a «Nuestra carta» desde Terraza** (ya no «disponible por asignar»). La camiseta 3D queda descartada (no está en la carpeta); **no hay póster independiente de tortilla** (el fallback accesible de H2 se renderizará del GLB). GEN-125 (H0.1) actualiza el flujo de integración en `develop` antes de la HOME. Para el orden actualizado de hitos, incluido GEN-170 antes de H3, consultar [ROADMAP.md](../ROADMAP.md). Se conservan la dirección artística, los bloques/secciones y la dirección de movimiento; esta ampliación no reabre secciones ni añade código.
 
 **Actualización visual — refactor total al Boulevard Design System (GEN-169, 26/12/2026):** el usuario aprueba sustituir por completo la capa visual «urbano cálido» (paleta crema/carbón/granate/caramelo, Fraunces + DM Sans, composición clara) por el **Boulevard Design System UX Pilot v0**, de concepto pizarra oscura/naranja: fondo `#262626`, superficies `#1E1E1E`, texto crema `#F5EFE3`, naranja primario `#F7931E` con texto oscuro, verde solo para «NOVEDAD»; tipografías **Alfa Slab One** (display), **Barlow Condensed** (condensada) y **Barlow** (cuerpo); banners naranjas, paneles oscuros con borde naranja de 2 px, botones rectangulares y tarjetas con pie naranja. Es un **reemplazo total** de tokens, fuentes, clases y componentes visuales, pero **no cambia** el contenido propuesto, los textos provisionales, los 47 assets de H0, las 7 secciones y sus anclas, el alcance de la HOME, las reglas de motion/3D ni el Hero 3D de GEN-66. El detalle operativo, tokens medidos, reglas de uso y correspondencia UX Pilot → Astro/Tailwind 4 está en **`docs/DESIGN_SYSTEM.md`**. Las menciones visuales anteriores de este brief se conservan como antecedente histórico y **no están vigentes**.
 
@@ -51,6 +51,8 @@ En Cloud se revisó el catálogo de skills y los directorios disponibles. Se con
 ---
 
 ## 1. Dirección y personalidad
+
+La narrativa editorial, la cercanía, el tono verbal y la fidelidad fotográfica siguen vigentes. La presentación clara y las indicaciones visuales de la dirección «urbano cálido» se conservan como antecedente de GEN-8. La presentación actual se rige por el [Boulevard Design System UX Pilot v0](DESIGN_SYSTEM.md).
 
 **Boulevard urbano cálido.** El local es el protagonista y la web se comporta como una buena edición editorial de barrio: tipografía con carácter, espacios claros y amplios, fotografía real de alta calidad y detalles gráficos sobrios. Presenta el negocio tal como es: no recrea una identidad de restaurante de lujo que no corresponde al local.
 
@@ -159,9 +161,11 @@ Orden fijo, mobile-first. Marcas: ✔ = estructura/propósito **aprobados**; ⏳
 
 ---
 
-## 4. Motion Direction / Scroll Experience (antecedente aprobado el 10/11/2026)
+## 4. Motion Direction / Scroll Experience (aprobada el 10/11/2026)
 
 Evolución del «urbano cálido» hacia una **experiencia con narrativa cinematográfica basada en scroll y fotografía**: el movimiento existe para servir a la fotografía real del local y al recorrido del usuario, nunca como demostración técnica. Este apartado es **solo documental** (no se implementa en GEN-8 ni en esta PR): cada efecto real se aprueba e implementa en su propia issue/PR posterior, empezando por el hero y la sección piloto de scroll storytelling (ver orden en `ROADMAP.md`).
+
+> Siguen vigentes los principios de movimiento, los fallbacks, la accesibilidad y los límites de esta sección. Las formulaciones originales de GEN-8 sobre composición fotográfica del Hero, paleta carbón/crema/caramelo, estética clara y secuencia de ocho bloques son antecedentes. Los hitos usan la [HOME vigente](#home-vigente--gen-60-h1), el [Design System](DESIGN_SYSTEM.md) para la presentación y el [contrato de GEN-66](HERO_3D.md) para el Hero 3D.
 
 Escenas base: hero cinematográfico (§4.2), scroll storytelling (§4.3), galería interactiva (§4.4) y sección carbón de contraste (§4.5) · principios en §4.1 · ritmo por secciones en §4.6 · storyboard en §4.7 · matriz de efectos/fallback en §4.8 · tecnologías y límites en §4.9 · accesibilidad y rendimiento en §4.10 · referencias y riesgos en §4.11.
 
@@ -173,6 +177,8 @@ Escenas base: hero cinematográfico (§4.2), scroll storytelling (§4.3), galer�
 4. **Simplicidad móvil.** Cada efecto tiene variante propia en móvil (más corta o estática); móvil no hereda tal cual la experiencia de escritorio.
 
 ### 4.2 Hero cinematográfico
+
+**Escena histórica de GEN-8.** Aquí se registra el Hero fotográfico inicial. Para el Hero implementado, aplicar el [contrato de GEN-66](HERO_3D.md) y conservar los principios de CTA operable y alternativa estática.
 
 - Apertura sobre **foto real del interior/barra** (16:9 desktop / 4:5 móvil, §5) con **una sola técnica de entrada suave del titular**, elegida en la PR del hero entre máscara, cambio de escala o revelado fotográfico.
 - **CTAs permanentes:** «Ver la carta» y «Cómo llegar» (§3.2) son comprensibles y operables desde el primer frame, con foco funcional; el movimiento no los oculta ni les retrasa la comprensión.
@@ -193,11 +199,13 @@ Escenas base: hero cinematográfico (§4.2), scroll storytelling (§4.3), galer�
 
 ### 4.5 Sección carbón de contraste
 
+**Presentación histórica de GEN-8.** El recurso narrativo es el revelado de la fotografía con legibilidad permanente. Los colores y estados de foco para cualquier implementación se toman del sistema vigente (§2.1).
+
 - Bloque de fondo carbón (§2.1) con **fotografía real del local que se expande o revela durante el scroll** (escala moderada ~1.05–1.15 o revelado tipo máscara), sin reorganizar la escena fotografiada.
-- Coherencia con la paleta: texto sobre carbón = crema o blanco roto (14.1–15.4:1 verificados en §2.1), caramelo solo como acento, y las reglas de foco y enlaces sobre fondo oscuro ya definidas (§2.1).
+- Paleta histórica de GEN-8: texto sobre carbón = crema o blanco roto (14.1–15.4:1, tabla §2.1-A), caramelo solo como acento, con las reglas de foco y enlaces sobre fondo oscuro de esa misma tabla.
 - Legibilidad permanente durante todo el efecto, con estado final estático. La colocación del bloque dentro de la HOME se decide en la PR correspondiente (candidato natural: «Nuestra oferta» o entre galería y «Visítanos»).
 
-### 4.6 Ritmo y jerarquía por las 8 secciones
+### 4.6 Ritmo y jerarquía sobre la estructura histórica de ocho secciones
 
 Escala de prioridad: **alta** = efecto protagonista con PR propia · **media** = efecto simple CSS dentro de la PR de la sección · **baja** = micro-interacciones · **cero** = estático.
 
@@ -259,11 +267,11 @@ Los assets concretos de cada escena se confirman con las fotos aprobadas (§6.1)
 
 ### 4.11 Referencias de ritmo y riesgos técnicos
 
-**Referencias aprobadas (solo estudio de ritmo):** [zrk.technology](https://www.zrk.technology/) y [jjettas.com](https://jjettas.com/) sirven para estudiar **ritmo visual, transiciones y recorrido**. No se copia nada: ni diseños, ni código, ni imágenes, ni animaciones exactas, ni su estética oscura ajena a Boulevard (la identidad sigue siendo «urbano cálido», luminosa, con carbón solo como contrapunto puntual).
+**Referencias aprobadas (solo estudio de ritmo):** [zrk.technology](https://www.zrk.technology/) y [jjettas.com](https://jjettas.com/) sirven para estudiar **ritmo visual, transiciones y recorrido**. No se copia nada: ni diseños, ni código, ni imágenes, ni animaciones exactas, ni su estética oscura ajena a Boulevard (el brief original «urbano cálido» planteaba una identidad luminosa con carbón como contrapunto puntual).
 
 | Riesgo | Impacto | Mitigación |
 | --- | --- | --- |
-| Copiar la estética de las referencias (oscuridad, ritmo ajeno) | Pérdida de la identidad «urbano cálido» | Referencias solo para ritmo; carbón puntual con contraste verificado (§2.1, §4.5) |
+| Copiar la estética de las referencias (oscuridad, ritmo ajeno) | Pérdida de la identidad propia de Boulevard | Referencias solo para ritmo. Presentación y contraste según el Design System vigente (§2.1). El carbón puntual queda como antecedente (§4.5). |
 | Scroll-jacking o pin prolongado | Frustración, accesibilidad y abandono | Escenas diseñadas antes de programar (§4.3, §4.7); scroll nativo; pin corto solo desktop; alternativa móvil |
 | Doble smooth-scroll (Lenis + ScrollTrigger mal integrados) | Jank y comportamiento errático | Lenis solo si aporta; un único control de actualización y limpieza al navegar (§4.9) |
 | Soporte desigual de las CSS scroll-driven animations | Efectos ausentes en parte de los usuarios | Degradación progresiva y alternativa estática (§4.9, §4.10) |
@@ -276,7 +284,7 @@ Los assets concretos de cada escena se confirman con las fotos aprobadas (§6.1)
 
 > **Nota GEN-169 (26/12/2026):** la composición visual vigente es la del Boulevard Design System UX Pilot v0 y la HOME actual (hero en dos columnas con figura 3D, tarjetas/rejillas oscuras, banners naranjas). Las medidas de hero fotográfico 16:9/4:5 de GEN-8 se conservan como antecedente de la dirección inicial; siguen aplicando los principios de accesibilidad, toque ≥44 px, contraste, foco y rendimiento.
 
-- **Hero:** desktop panorámica **16:9**; móvil vertical **4:5**, descrita como recorte o variación fiel del **mismo lugar** (no reorganiza la escena; ver §6). La composición reserva espacio negativo para el titular. En móvil, texto sobre imagen con scrim de contraste válido o bloque texto+foto apilado; nunca superposiciones con contraste insuficiente.
+- **Hero fotográfico histórico (GEN-8):** desktop panorámica **16:9**; móvil vertical **4:5**, descrita como recorte o variación fiel del **mismo lugar** (no reorganiza la escena; ver §6). La composición reserva espacio negativo para el titular. En móvil, texto sobre imagen con scrim de contraste válido o bloque texto+foto apilado; nunca superposiciones con contraste insuficiente.
 - **Áreas seguras móvil:** respetar `env(safe-area-inset-*)` en header, CTAs y footer; objetivos de toque ≥44×44 px; nada crítico pegado a los bordes.
 - **Navegación y lectura móvil:** header simple que no invada el hero, menú accesible sin megamenu, cuerpo ≥16 px, jerarquía visible sin depender solo del color.
 - **Contraste WCAG 2.2 AA como mínimo en todo entregable** (texto 4.5:1; gráficos, iconos y foco 3:1), soportado por la matriz de §2.1.
@@ -313,7 +321,7 @@ El usuario aportará las fotografías reales en otro chat: **el brief no queda b
 - **Interiores, barra, fachada y terraza sin personas** en las imágenes finales, aun si la referencia visual incluye clientes o empleados; limpiar reflejos y siluetas cuando corresponda, **sin inventar la arquitectura tapada** y sin presentar reconstrucciones inciertas como fotografía documental.
 - **Continuidad del hero:** `hero-desktop` y `hero-mobile` comparten lugar, momento y luz (misma escena del local), para que el cambio de viewport no haga saltar el contexto espacial.
 - **Vídeo ambiental: opcional y posterior** (§4.2); no bloquea los 10 assets ni esta issue.
-- **Estado de validación:** siguen aprobadas la dirección visual, la estructura de la HOME y la dirección de movimiento (§4); siguen **pendientes de validación humana** las fotos definitivas con sus 4 variantes por asset, los permisos y derechos de uso, y los datos marcados `TODO(VERIFICAR)` en §0 (logo, dirección, teléfono, horarios, carta, titular y CTAs definitivos).
+- **Estado de validación de GEN-8:** en esa fase quedaron aprobadas la dirección visual inicial, la HOME de ocho partes y la dirección de movimiento (§4). Siguen **pendientes de validación humana** las fotos definitivas con sus 4 variantes por asset, los permisos y derechos de uso, y los datos marcados `TODO(VERIFICAR)` en §0 (logo, dirección, teléfono, horarios, carta, titular y CTAs definitivos).
 
 ---
 
@@ -346,6 +354,6 @@ El sitio Eatbu (<https://cafeteria-boulevard.eatbu.com/?lang=es>) se usa **solo 
 - [x] Modos real frente a conceptual y nota Eatbu, sin migrar datos ni fotos sin derechos.
 - [x] Motion Direction / Scroll Experience documentada: principios, hero cinematográfico, scroll storytelling, galería interactiva y bloque carbón, ritmo por secciones, storyboard de 4 momentos, matriz de efectos/fallback, tecnologías con límites y riesgos (§4).
 - [x] Ampliación fotográfica para motion (§6.1): 4 variantes independientes por asset, interiores sin personas, originales de alta resolución con zonas seguras, continuidad del hero; skills locales verificadas (§0).
-- [x] H0 (GEN-118; 17/12/2026, ampliado el 19/12/2026): banco multimedia autorizado incorporado y reconciliado en `docs/ASSETS_INVENTORY.md` (39 imágenes únicas AVIF + 6 GLB + 2 vídeos interiores; **25/25 identificadores / 47 archivos / 22,49 MB**; 21 copias exactas excluidas); camiseta 3D descartada; sin póster independiente de tortilla; dos vídeos separados (vino y caña); caña 3D como paso previo a Terraza (H4.1, GEN-68/GEN-124); cartel asignado a GEN-70 como entrada a Carta desde Terraza; orden H0 → H0.1 → H1 → H2 → H3 → H4 → H4.1 → H5 → H6 → resto en `ROADMAP.md`.
+- [x] H0 (GEN-118; 17/12/2026, ampliado el 19/12/2026): banco multimedia autorizado incorporado y reconciliado en `docs/ASSETS_INVENTORY.md` (39 imágenes únicas AVIF + 6 GLB + 2 vídeos interiores; **25/25 identificadores / 47 archivos / 22,49 MB**; 21 copias exactas excluidas); camiseta 3D descartada; sin póster independiente de tortilla; dos vídeos separados (vino y caña); caña 3D como paso previo a Terraza (H4.1, GEN-68/GEN-124); cartel asignado a GEN-70 como entrada a Carta desde Terraza; orden actualizado en [ROADMAP.md](../ROADMAP.md).
 - [x] Refactor visual total (GEN-169, 26/12/2026): migración completa de la HOME al Boulevard Design System UX Pilot v0 (pizarra oscura/naranja), sustitución total de tokens, fuentes y patrones visuales, Hero 3D de GEN-66 conservado y adaptado, `docs/DESIGN_SYSTEM.md`, evidencias y pruebas actualizadas; sin cambios de contenido ni de alcance.
 - [ ] Pendiente de H4/publicación: confirmar con el propietario la procedencia por archivo de las imágenes y los derechos de imagen (incluida la marca Estrella Galicia de la textura de la caña) antes de publicar fotos o vídeos; decidir en H4 la optimización web no destructiva de los dos vídeos (12,04 MB en total), su carga diferida y pósters; en H4.1 alinear el fotograma 84 del vídeo de la caña con el GLB (OPAQUE, sin mano/fondo) y documentar sus limitaciones.
