@@ -1,15 +1,16 @@
 ---
 import EditorialImage from "./EditorialImage.astro";
+import SectionBanner from "./SectionBanner.astro";
 import image from "../assets/images/barra/boulevard-barra-dueno-tortilla.avif";
 ---
 
-<section id="barra" class="section-space" aria-labelledby="barra-title">
+<section id="barra" class="section-space barra" aria-labelledby="barra-title">
   <div class="shell split">
     <div class="section-copy">
-      <h2 id="barra-title">Barra</h2>
+      <SectionBanner id="barra-title">Barra</SectionBanner>
       <p class="intro">El recorrido empieza en el mostrador, con la tortilla como protagonista.</p>
     </div>
-    <figure>
+    <figure class="media-frame">
       <EditorialImage src={image} alt="Un hombre sostiene una tortilla frente al mostrador de un bar" />
       <figcaption class="media-note">Imagen de referencia</figcaption>
     </figure>
@@ -17,10 +18,21 @@ import image from "../assets/images/barra/boulevard-barra-dueno-tortilla.avif";
 </section>
 
 <style>
-  .split { align-items: center; }
+  section {
+    background: var(--color-card);
+  }
+
+  .split {
+    align-items: center;
+  }
 
   @media (min-width: 48rem) {
-    .split { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
-    figure { grid-area: 1 / 1; }
+    .split {
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    }
+
+    figure {
+      grid-area: 1 / 1;
+    }
   }
 </style>

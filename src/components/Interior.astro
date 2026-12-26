@@ -1,16 +1,17 @@
 ---
 import EditorialImage from "./EditorialImage.astro";
+import SectionBanner from "./SectionBanner.astro";
 import mainImage from "../assets/images/interior/boulevard-interior.avif";
 import counter from "../assets/images/interior/boulevard-interior-07.avif";
 ---
 
-<section id="interior" class="section-space dark-surface" aria-labelledby="interior-title">
+<section id="interior" class="section-space interior" aria-labelledby="interior-title">
   <div class="shell">
-    <div class="editorial-heading">
-      <h2 id="interior-title">Interior y experiencia</h2>
+    <div class="section-heading">
+      <SectionBanner id="interior-title">Interior y experiencia</SectionBanner>
       <p class="intro">Una mirada al comedor y al mostrador.</p>
     </div>
-    <figure>
+    <figure class="media-frame">
       <div class="gallery">
         <EditorialImage src={mainImage} alt="Comedor vacío y barra iluminada bajo un panel rojo" />
         <EditorialImage src={counter} alt="Mostrador con una tortilla y una pared de botellas al fondo" />
@@ -18,28 +19,70 @@ import counter from "../assets/images/interior/boulevard-interior-07.avif";
       <figcaption class="media-note">Imágenes de referencia</figcaption>
     </figure>
     <dl class="service">
-      <div id="servicio-vino"><dt>Servicio de vino</dt><dd>Secuencia en preparación</dd></div>
-      <div id="servicio-cana"><dt>Servicio de caña</dt><dd>Secuencia en preparación</dd></div>
+      <div id="servicio-vino" class="service-card panel panel--padded">
+        <dt>Servicio de vino</dt>
+        <dd>Secuencia en preparación</dd>
+      </div>
+      <div id="servicio-cana" class="service-card panel panel--padded">
+        <dt>Servicio de caña</dt>
+        <dd>Secuencia en preparación</dd>
+      </div>
     </dl>
   </div>
 </section>
 
 <style>
-  .gallery { display: grid; grid-template-columns: 1.45fr 1fr; gap: clamp(.55rem, 2vw, 1.25rem); }
-  .gallery :global(img) { height: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-  .gallery :global(img:last-child) { object-position: 58% center; }
+  section {
+    background: var(--color-card);
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: clamp(0.55rem, 2vw, 1.25rem);
+  }
+
+  .gallery :global(img) {
+    height: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+
+  .gallery :global(img:last-child) {
+    object-position: 58% center;
+  }
+
   .service {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25rem;
     margin-top: 2rem;
   }
-  .service div { border-top: 1px solid var(--color-caramelo); padding-top: .75rem; }
-  dt { font-weight: 650; }
-  dd { font-size: .9rem; margin-top: .25rem; }
+
+  dt {
+    color: var(--color-primary);
+    font-family: var(--font-condensed);
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  dd {
+    margin-top: 0.35rem;
+    color: var(--color-foreground);
+    font-size: 1rem;
+  }
 
   @media (min-width: 48rem) {
-    .gallery { grid-template-columns: 2.1fr 1fr; }
-    .gallery :global(img) { aspect-ratio: auto; height: clamp(20rem, 43vw, 36rem); }
+    .gallery {
+      grid-template-columns: 2.1fr 1fr;
+    }
+
+    .gallery :global(img) {
+      aspect-ratio: auto;
+      height: clamp(20rem, 43vw, 36rem);
+    }
   }
 </style>

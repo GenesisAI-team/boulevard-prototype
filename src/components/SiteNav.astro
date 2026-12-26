@@ -14,30 +14,61 @@ const links = [
 </nav>
 
 <style>
-  nav {
-    background: var(--color-blanco-roto);
-    border: 1px solid var(--color-linea);
-    padding: .45rem .85rem;
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
   }
 
   a {
     display: flex;
     align-items: center;
     min-height: 2.75rem;
-    font-size: .94rem;
-    font-weight: 650;
+    padding: 0.35rem 0.25rem;
+    color: var(--color-foreground);
+    font-family: var(--font-condensed);
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.03em;
     text-decoration: none;
+    text-transform: uppercase;
   }
 
-  a:hover { text-decoration: underline; }
+  a:hover {
+    color: var(--color-primary);
+  }
+
+  li:last-child a {
+    justify-content: center;
+    width: fit-content;
+    margin-top: 0.35rem;
+    padding: 0.45rem 1rem;
+    border: 2px solid var(--color-primary);
+    border-radius: var(--ds-radius);
+    background: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+
+  li:last-child a:hover {
+    color: var(--color-primary-foreground);
+    filter: brightness(1.1);
+  }
 
   @media (min-width: 48rem) {
-    nav { border: 0; padding: 0; }
-    ul { display: flex; align-items: center; gap: clamp(1.25rem, 3vw, 2.75rem); }
+    ul {
+      flex-direction: row;
+      align-items: center;
+      gap: clamp(1rem, 2.4vw, 2rem);
+    }
+
+    a {
+      padding: 0.25rem 0.15rem;
+    }
+
     li:last-child a {
-      border: 1px solid var(--color-granate);
-      padding-inline: 1.15rem;
-      border-radius: 2rem;
+      margin-top: 0;
+      padding: 0.45rem 1rem;
     }
   }
 </style>

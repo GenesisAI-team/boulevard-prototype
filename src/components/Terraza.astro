@@ -1,27 +1,38 @@
+---
+import SectionBanner from "./SectionBanner.astro";
+---
+
 <section id="terraza" class="section-space" aria-labelledby="terraza-title">
   <div class="shell split">
     <div class="section-copy">
-      <h2 id="terraza-title">Terraza</h2>
+      <SectionBanner id="terraza-title">Terraza</SectionBanner>
       <p class="intro">El recorrido continúa al aire libre.</p>
     </div>
-    <p class="terrace-placeholder">Imagen de terraza pendiente</p>
+    <p class="terrace-placeholder panel">Imagen de terraza pendiente</p>
   </div>
 </section>
 
 <style>
-  .split { align-items: center; }
+  .split {
+    align-items: center;
+  }
 
   .terrace-placeholder {
     display: grid;
     place-items: center;
     min-height: clamp(12rem, 30vw, 24rem);
+    margin: 0;
     padding: 1.25rem;
     text-align: center;
-    border: 1px solid var(--color-caramelo);
-    background-color: var(--color-blanco-roto);
+    border-style: solid;
+    background-color: var(--color-card);
     background-image:
-      repeating-linear-gradient(120deg, transparent 0 2.8rem, rgb(185 130 94 / .16) 2.8rem 2.9rem);
-    color: var(--color-granate);
-    font-weight: 650;
+      repeating-linear-gradient(120deg, transparent 0 2.8rem, rgb(247 147 30 / 0.14) 2.8rem 2.9rem);
+    color: var(--color-primary);
+    font-family: var(--font-condensed);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
   }
 </style>

@@ -13,7 +13,7 @@ Web pública del Bar Restaurante Boulevard (Pamplona), en reconstrucción total 
 | --- | --- | --- |
 | Astro | 7.x | Render estático/prerenderizado por defecto |
 | TypeScript | 5.x (config `strictest` de Astro) | Tipado estricto |
-| Tailwind CSS | 4.x (`@tailwindcss/vite`) | Estilos; tokens semánticos neutrales pendientes de diseño |
+| Tailwind CSS | 4.x (`@tailwindcss/vite`) | Estilos; tokens del Boulevard Design System vigente (UX Pilot v0, GEN-169) en `src/styles/global.css` |
 | Vitest | 5.x | Tests unitarios (tests/unit/) |
 | Playwright | 1.x | Smoke tests E2E escritorio + móvil (tests/e2e/) |
 | ESLint | 10.x | Lint TS/.astro (eslint.config.mjs) |
@@ -70,4 +70,4 @@ Las previews de Astro deben permanecer separadas del dominio de producción. Sol
 
 ## Estado
 
-Esqueleto técnico neutro/placeholder. No existe todavía: contenido comercial verificado, diseño final, reservas online, CMS, backend ni despliegue de astro-v2. Roadmap y datos pendientes de verificar: ver `ROADMAP.md` y `docs/ARCHITECTURE.md`.
+Vista previa de Astro con la HOME estructural de GEN-60, el Hero 3D de tortilla de GEN-66 y el sistema visual **Boulevard Design System UX Pilot v0** (pizarra oscura/naranja) migrado en GEN-169; ver `docs/DESIGN_SYSTEM.md`. El contenido comercial sigue siendo provisional (`TODO(VERIFICAR)`) y no existe todavía: datos verificados, reservas online, CMS, backend ni despliegue de astro-v2. Roadmap y datos pendientes: ver `ROADMAP.md` y `docs/ARCHITECTURE.md`.

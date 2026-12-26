@@ -9,7 +9,12 @@
 </footer>
 
 <style>
-  .site-footer { color: var(--color-blanco-roto); background: var(--color-carbon); }
+  .site-footer {
+    background: var(--color-card);
+    border-top: 2px solid var(--color-primary);
+    color: var(--color-foreground);
+  }
+
   .footer-layout {
     display: flex;
     flex-wrap: wrap;
@@ -18,7 +23,16 @@
     gap: 1.25rem;
     padding-block: 2rem;
   }
-  .preview-note { font-size: .9rem; margin-top: .35rem; }
-  .text-link { color: inherit; }
-  .text-link:focus-visible { outline-color: var(--color-blanco-roto); }
+
+  .wordmark {
+    color: var(--color-primary);
+    font-size: 1.5rem;
+    letter-spacing: 0.01em;
+  }
+
+  .preview-note {
+    margin-top: 0.35rem;
+    color: var(--color-muted-foreground);
+    font-size: 0.9rem;
+  }
 </style>
