@@ -44,9 +44,10 @@ export function createTortillaScene() {
       pivot.scale.setScalar(1 / diameter);
       pivot.add(model);
     },
-    setPose({ yaw, zoom }: ReturnType<typeof getTortillaPose>) {
+    setPose({ yaw, zoom, elevation, match }: ReturnType<typeof getTortillaPose>) {
       pivot.rotation.y = yaw;
-      camera.position.set(0, 0.96 / zoom, 1.65 / zoom);
+      key.intensity = 2.6 - 0.65 * match;
+      camera.position.set(0, elevation / zoom, 1.65 / zoom);
       camera.lookAt(0, 0, 0);
     },
   };
