@@ -1,8 +1,8 @@
 # DESIGN BRIEF — Boulevard (astro-v2)
 
-**Issue:** GEN-8 · **Estado:** dirección aprobada por el usuario («Boulevard urbano cálido»), Motion Direction / Scroll Experience aprobada (10/11/2026) y actualización H0 de inventario de assets (GEN-118, 17/12/2026)
-**Alcance de este documento:** dirección artística, tokens, HOME, dirección de movimiento (Motion Direction / Scroll Experience), reglas responsive y brief fotográfico. No implementa código ni incluye assets: eso son PR posteriores según el orden fijado en `ROADMAP.md`. El inventario consolidado del material incorporado vive en `docs/ASSETS_INVENTORY.md`.
-**Fecha:** 2026-11-09 · **Ampliación Motion Direction:** 2026-11-10 · **Actualización H0 (GEN-118):** 2026-12-17
+**Issue:** GEN-8 · **Estado:** dirección de contenido/narrativa y Motion Direction / Scroll Experience aprobadas (10/11/2026); inventario H0 actualizado (GEN-118, 17/12/2026 y 19/12/2026); **capa visual sustituida el 26/12/2026 por el Boulevard Design System UX Pilot v0 (pizarra oscura/naranja, GEN-169)**
+**Alcance de este documento:** conserva el contenido, la HOME vigente, la dirección de movimiento (Motion Direction / Scroll Experience), reglas responsive, brief fotográfico y reglas de fidelidad. **El sistema visual vigente (tokens, tipografía, componentes y patrones) está en `docs/DESIGN_SYSTEM.md`**; las menciones visuales cálidas de este documento son antecedente histórico. El inventario consolidado del material incorporado vive en `docs/ASSETS_INVENTORY.md`.
+**Fecha:** 2026-11-09 · **Ampliación Motion Direction:** 2026-11-10 · **Actualización H0 (GEN-118):** 2026-12-17/19 · **Actualización visual (GEN-169):** 2026-12-26
 
 ---
 
@@ -18,11 +18,13 @@
 
 **Actualización H0 (GEN-118; 17/12/2026, ampliada el 19/12/2026):** el banco multimedia autorizado por el propietario ya está incorporado y organizado en el repositorio; el inventario real (39 imágenes únicas AVIF optimizadas para web por uso —3,06 MB—, 6 GLB y 2 vídeos interiores, con permisos, procedencia indiciaria, variantes, exclusiones y pendientes) es `docs/ASSETS_INVENTORY.md`. Estado real: **25/25 identificadores mínimos** y **47 archivos** (39 AVIF + 6 GLB + 2 MP4; 22,49 MB): 5 identificadores GLB/6 archivos (tortilla desktop+mobile, cartel desktop+mobile y caña desktop+mobile), 18 imágenes y 2 vídeos. **Vídeos (separados):** `boulevard-interior-camarero-sirviendo.mp4` (vino; GEN-68, H.264/AAC 1280×720 24 fps 9,04 s 8,58 MB) y `boulevard-interior-camarera-sirviendo-cana.mp4` (caña; GEN-68 → GEN-124, 3,54 s 3,46 MB; fotograma estable de presentación: 84, t=3,500 s). **Caña 3D:** `boulevard-3d-cana-desktop` y `boulevard-3d-cana-mobile` optimizados con CNT-2 (balanced; GEN-68/GEN-124) como **paso previo a Terraza (H4.1)**; limitaciones documentadas: material OPAQUE sin transparencia real y rótulo de terceros **Estrella Galicia** en la textura (pendiente de derecho de uso/sustitución), y vídeo generado/ilustrativo (C2PA de ChatGPT; camiseta «Bokal» y clientes al fondo). **Cartel:** asignado a **GEN-70 (H6)** como **entrada a «Nuestra carta» desde Terraza** (ya no «disponible por asignar»). La camiseta 3D queda descartada (no está en la carpeta); **no hay póster independiente de tortilla** (el fallback accesible de H2 se renderizará del GLB). GEN-125 (H0.1) actualiza el flujo de integración en `develop` antes de la HOME. Orden vigente: **H0 → H0.1 → H1 → H2 → H3 → H4 → H4.1 → H5 → H6 → resto** (ver `ROADMAP.md`). Se conservan la dirección artística, los bloques/secciones y la dirección de movimiento; esta ampliación no reabre secciones ni añade código.
 
+**Actualización visual — refactor total al Boulevard Design System (GEN-169, 26/12/2026):** el usuario aprueba sustituir por completo la capa visual «urbano cálido» (paleta crema/carbón/granate/caramelo, Fraunces + DM Sans, composición clara) por el **Boulevard Design System UX Pilot v0**, de concepto pizarra oscura/naranja: fondo `#262626`, superficies `#1E1E1E`, texto crema `#F5EFE3`, naranja primario `#F7931E` con texto oscuro, verde solo para «NOVEDAD»; tipografías **Alfa Slab One** (display), **Barlow Condensed** (condensada) y **Barlow** (cuerpo); banners naranjas, paneles oscuros con borde naranja de 2 px, botones rectangulares y tarjetas con pie naranja. Es un **reemplazo total** de tokens, fuentes, clases y componentes visuales, pero **no cambia** el contenido propuesto, los textos provisionales, los 47 assets de H0, las 7 secciones y sus anclas, el alcance de la HOME, las reglas de motion/3D ni el Hero 3D de GEN-66. El detalle operativo, tokens medidos, reglas de uso y correspondencia UX Pilot → Astro/Tailwind 4 está en **`docs/DESIGN_SYSTEM.md`**. Las menciones visuales anteriores de este brief se conservan como antecedente histórico y **no están vigentes**.
+
 ---
 
 ## HOME vigente · GEN-60 (H1)
 
-El 04/12/2026 se aprobó completar primero el recorrido editorial y perfeccionar cada bloque en su propio hito. La ampliación del 19/12/2026 fijó las salidas de Interior y Terraza. Esta estructura sustituye el wireframe de ocho partes de §3 y actualiza la secuencia de §4, conservados como antecedentes de GEN-8. Se mantiene la identidad urbana cálida y el criterio de fidelidad de §7.
+El 04/12/2026 se aprobó completar primero el recorrido editorial y perfeccionar cada bloque en su propio hito. La ampliación del 19/12/2026 fijó las salidas de Interior y Terraza. Esta estructura sustituye el wireframe de ocho partes de §3 y actualiza la secuencia de §4, conservados como antecedentes de GEN-8. La estructura, el contenido y el criterio de fidelidad de §7 se mantienen; la identidad visual vigente desde GEN-169 (26/12/2026) es el **Boulevard Design System UX Pilot v0 (pizarra oscura/naranja)**, documentado en `docs/DESIGN_SYSTEM.md`.
 
 | Orden | Bloque y ancla | H1 estática |
 | --- | --- | --- |
@@ -42,7 +44,7 @@ El header usa marca textual y navegación por anclas. Visítanos (`#visitanos`) 
 | Interior → Terraza | Posiciones `#servicio-vino` y `#servicio-cana` dentro de `#interior`. La caña toma el relevo antes del siguiente bloque | Inicio de `#terraza` | GEN-68, GEN-124 y GEN-69 |
 | Terraza → Carta | Cierre de `#terraza` | Cabecera de `#carta`, punto de entrada para el cartel | GEN-69 y GEN-70 |
 
-Las posiciones indicadas son puntos de composición del HTML estático. El banco audiovisual y sus permisos siguen documentados en [el inventario](ASSETS_INVENTORY.md#8-uso-estático-en-home-h1--gen-60). Fraunces y DM Sans se sirven en WOFF2 variable Latin y Latin Extended, con `font-display: swap` y fallbacks de sistema. Se incorporaron los archivos de Fontsource Variable Fraunces 5.3.2 y DM Sans 5.3.1 junto a sus licencias OFL 1.1, sin dependencia de ejecución.
+Las posiciones indicadas son puntos de composición del HTML estático. El banco audiovisual y sus permisos siguen documentados en [el inventario](ASSETS_INVENTORY.md#8-uso-estático-en-home-h1--gen-60). El H1 de GEN-60 sirvió Fraunces y DM Sans; **desde GEN-169 (26/12/2026) se sustituyen por Alfa Slab One, Barlow Condensed y Barlow** en WOFF2 Latin y Latin Extended, con `font-display: swap`, fallbacks de sistema y licencias OFL 1.1 (ver `docs/DESIGN_SYSTEM.md`), sin dependencia de ejecución.
 
 En Cloud se revisó el catálogo de skills y los directorios disponibles. Se consultaron las referencias públicas de [Frontend Design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md), [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), [GSAP](https://github.com/greensock/gsap-skills) y [Awwwards/Jury](https://github.com/juliobsz/skills). La ejecución de diseño y QA se realizó con el brief, los assets de H0 y el navegador de pruebas del entorno.
 
@@ -72,11 +74,27 @@ En Cloud se revisó el catálogo de skills y los directorios disponibles. Se con
 
 ---
 
-## 2. Tokens de diseño (iniciales; revisables tras las fotos reales)
+## 2. Tokens de diseño
 
-Se materializarán en el bloque `@theme` de `src/styles/global.css` en la PR del sistema visual, no en esta issue (prohibido tocar `src/`).
+**Vigente (GEN-169, 26/12/2026):** los tokens, tipografías y componentes actuales están en **`docs/DESIGN_SYSTEM.md`** y en el bloque `@theme` de `src/styles/global.css`. El sistema «urbano cálido» de GEN-8 (tablas 2.1-A y 2.2-A) se conserva como antecedente histórico y **no está vigente**.
 
-### 2.1 Paleta con roles
+### 2.1 Sistema vigente — Paleta (GEN-169)
+
+Tema oscuro único tipo pizarra: fondo `#262626`, superficie/card `#1E1E1E`, texto crema `#F5EFE3`, naranja primario `#F7931E` con texto oscuro `#1E1E1E`, muted `#333333` / `#B8B0A2`, verde `#4CAF3E` **solo** para «NOVEDAD», destructivo `#D9432F`, input `#4A4A4A`, foco `#F7931E`. Contrastes medidos: texto/fondo 13,22:1; texto/card 14,56:1; naranja/fondo 6,59:1; naranja/card 7,26:1; texto oscuro/naranja 7,26:1; muted-foreground/fondo 7,04:1. Detalle completo y reglas en `docs/DESIGN_SYSTEM.md`.
+
+### 2.2 Sistema vigente — Tipografía (GEN-169)
+
+| Fuente | Uso | Pesos |
+| --- | --- | --- |
+| **Alfa Slab One** | Titulares, h2 de sección y marca textual (mayúsculas) | 400 |
+| **Barlow Condensed** | Navegación, botones, etiquetas, pies de foto, nombres/precios | 400–700 |
+| **Barlow** | Cuerpo y UI general | 400–700 |
+
+Fuentes locales WOFF2 `latin` + `latin-ext` con licencias OFL 1.1 en `src/assets/fonts/` (`alfa-slab-one-OFL.txt`, `barlow-OFL.txt`, `barlow-condensed-OFL.txt`) y aviso en `public/third-party-notices.txt`.
+
+#### Antecedente histórico (GEN-8, no vigente)
+
+### 2.1-A Paleta cálida con roles
 
 Roles de superficie, texto, CTA, focus y estados según el esquema luminoso con una sección carbón de contraste. Ratios calculados con luminancia relativa WCAG (≥4.5:1 texto normal AA; ≥3:1 gráficos y focus AA):
 
@@ -102,7 +120,7 @@ Roles de superficie, texto, CTA, focus y estados según el esquema luminoso con 
 
 **Estados:** hover del CTA = granate ligeramente más profundo (sin invertir a caramelo); **focus visible** = anillo carbón sobre superficies claras, blanco roto o caramelo sobre la sección carbón (siempre ≥3:1 con ambas zonas adyacentes); enlaces sobre claro = granate subrayado; sobre sección oscura = blanco roto/caramelo subrayado; estados disabled con carbón al 40 % sobre crema y sin bloquear acciones de navegación.
 
-### 2.2 Tipografía
+### 2.2-A Tipografía histórica (GEN-8, no vigente)
 
 | Fuente | Uso | Verificación |
 | --- | --- | --- |
@@ -256,6 +274,8 @@ Los assets concretos de cada escena se confirman con las fotos aprobadas (§6.1)
 
 ## 5. Reglas responsive y metas de calidad
 
+> **Nota GEN-169 (26/12/2026):** la composición visual vigente es la del Boulevard Design System UX Pilot v0 y la HOME actual (hero en dos columnas con figura 3D, tarjetas/rejillas oscuras, banners naranjas). Las medidas de hero fotográfico 16:9/4:5 de GEN-8 se conservan como antecedente de la dirección inicial; siguen aplicando los principios de accesibilidad, toque ≥44 px, contraste, foco y rendimiento.
+
 - **Hero:** desktop panorámica **16:9**; móvil vertical **4:5**, descrita como recorte o variación fiel del **mismo lugar** (no reorganiza la escena; ver §6). La composición reserva espacio negativo para el titular. En móvil, texto sobre imagen con scrim de contraste válido o bloque texto+foto apilado; nunca superposiciones con contraste insuficiente.
 - **Áreas seguras móvil:** respetar `env(safe-area-inset-*)` en header, CTAs y footer; objetivos de toque ≥44×44 px; nada crítico pegado a los bordes.
 - **Navegación y lectura móvil:** header simple que no invada el hero, menú accesible sin megamenu, cuerpo ≥16 px, jerarquía visible sin depender solo del color.
@@ -327,4 +347,5 @@ El sitio Eatbu (<https://cafeteria-boulevard.eatbu.com/?lang=es>) se usa **solo 
 - [x] Motion Direction / Scroll Experience documentada: principios, hero cinematográfico, scroll storytelling, galería interactiva y bloque carbón, ritmo por secciones, storyboard de 4 momentos, matriz de efectos/fallback, tecnologías con límites y riesgos (§4).
 - [x] Ampliación fotográfica para motion (§6.1): 4 variantes independientes por asset, interiores sin personas, originales de alta resolución con zonas seguras, continuidad del hero; skills locales verificadas (§0).
 - [x] H0 (GEN-118; 17/12/2026, ampliado el 19/12/2026): banco multimedia autorizado incorporado y reconciliado en `docs/ASSETS_INVENTORY.md` (39 imágenes únicas AVIF + 6 GLB + 2 vídeos interiores; **25/25 identificadores / 47 archivos / 22,49 MB**; 21 copias exactas excluidas); camiseta 3D descartada; sin póster independiente de tortilla; dos vídeos separados (vino y caña); caña 3D como paso previo a Terraza (H4.1, GEN-68/GEN-124); cartel asignado a GEN-70 como entrada a Carta desde Terraza; orden H0 → H0.1 → H1 → H2 → H3 → H4 → H4.1 → H5 → H6 → resto en `ROADMAP.md`.
+- [x] Refactor visual total (GEN-169, 26/12/2026): migración completa de la HOME al Boulevard Design System UX Pilot v0 (pizarra oscura/naranja), sustitución total de tokens, fuentes y patrones visuales, Hero 3D de GEN-66 conservado y adaptado, `docs/DESIGN_SYSTEM.md`, evidencias y pruebas actualizadas; sin cambios de contenido ni de alcance.
 - [ ] Pendiente de H4/publicación: confirmar con el propietario la procedencia por archivo de las imágenes y los derechos de imagen (incluida la marca Estrella Galicia de la textura de la caña) antes de publicar fotos o vídeos; decidir en H4 la optimización web no destructiva de los dos vídeos (12,04 MB en total), su carga diferida y pósters; en H4.1 alinear el fotograma 84 del vídeo de la caña con el GLB (OPAQUE, sin mano/fondo) y documentar sus limitaciones.

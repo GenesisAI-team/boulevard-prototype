@@ -294,3 +294,7 @@ El HTML incluye dimensiones intrínsecas, prioridad para la imagen de Hero y car
 ## 9. Hero 3D H2 · GEN-66
 
 El Hero utiliza las dos variantes balanced de §4.1 según el ancho inicial de la pantalla. Su fallback de 960 × 800 es una derivación del GLB desktop, renderizada con la cámara y la iluminación del Hero. Se sirve desde `src/assets/images/hero/tortilla-poster.webp`, pesa 50.498 B y sustituye en Hero a la referencia de GEN-60. Los [parámetros, reproducción y capturas](HERO_3D.md) documentan la relación visual con los GLB del inventario.
+
+## 10. Nota visual GEN-169 (26/12/2026)
+
+El refactor visual total al Boulevard Design System UX Pilot v0 (pizarra oscura/naranja, ver `docs/DESIGN_SYSTEM.md`) **no modifica ni sustituye los assets multimedia** de este inventario: se mantienen los 47 archivos y sus rutas (39 AVIF, 6 GLB y 2 MP4), incluidos los mismos archivos usados en la HOME. Las fotografías, textos, precios, carta, horarios, teléfono y redes de ejemplo de la carpeta de referencia `Boulevard-UXPilot-v0` **no se incorporan**; solo se han portado tokens, tipografías y patrones visuales. Las nuevas fuentes locales (Alfa Slab One, Barlow y Barlow Condensed) se rigen por sus licencias OFL en `src/assets/fonts/` y el aviso de `public/third-party-notices.txt`; no son assets comerciales del inventario audiovisual.

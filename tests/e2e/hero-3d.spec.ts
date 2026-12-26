@@ -35,12 +35,6 @@ for (const [width, height, variant] of [
 }
 
 test("el póster está disponible con movimiento reducido y sin WebGL", async ({ page }) => {
-  const sceneRequests: string[] = [];
-  page.on("request", (request) => {
-    if (/\.glb$|\/(?:three\.core|model-view|gsap|ScrollTrigger)\./.test(request.url())) {
-      sceneRequests.push(request.url());
-    }
-  });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(page.locator(poster)).toHaveAttribute("alt", "Tortilla rellena sobre un plato negro");
@@ -48,6 +42,13 @@ test("el póster está disponible con movimiento reducido y sin WebGL", async ({
   await expect(page.locator(poster)).toHaveCSS("opacity", "1");
   await expect(page.locator(canvas)).toHaveCount(0);
 
+  const sceneRequests: string[] = [];
+  page.on("request", (request) => {
+    if (/\.glb$|\/(?:three\.core|model-view|gsap|ScrollTrigger)\./.test(request.url())) {
+      sceneRequests.push(request.url());
+    }
+  });
+  await page.goto("about:blank");
   await page.addInitScript(() => {
     const getContext = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, options?: unknown) {
@@ -55,7 +56,7 @@ test("el póster está disponible con movimiento reducido y sin WebGL", async ({
     } as typeof getContext;
   });
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.reload();
+  await page.goto("/");
   await expect(page.locator(poster)).toHaveCSS("opacity", "1");
   await expect(page.locator("boulevard-tortilla")).toHaveAttribute("data-state", "fallback");
   await expect(page.locator(canvas)).toHaveCount(0);

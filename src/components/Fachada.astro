@@ -1,15 +1,16 @@
 ---
 import EditorialImage from "./EditorialImage.astro";
+import SectionBanner from "./SectionBanner.astro";
 import image from "../assets/images/fachada/boulevard-fachada-02.avif";
 ---
 
 <section id="fachada" class="section-space" aria-labelledby="fachada-title">
   <div class="shell">
-    <div class="editorial-heading">
-      <h2 id="fachada-title">Fachada</h2>
+    <div class="section-heading">
+      <SectionBanner id="fachada-title">Fachada</SectionBanner>
       <p class="intro">El rótulo y el escaparate marcan la entrada.</p>
     </div>
-    <figure>
+    <figure class="media-frame">
       <EditorialImage src={image} alt="Entrada acristalada con el nombre Boulevard sobre una fachada de ladrillo" />
       <figcaption class="media-note">Imagen de referencia</figcaption>
     </figure>
@@ -17,8 +18,6 @@ import image from "../assets/images/fachada/boulevard-fachada-02.avif";
 </section>
 
 <style>
-  section { background: var(--color-blanco-roto); }
-
   figure :global(img) {
     aspect-ratio: 6 / 5;
     object-fit: cover;
@@ -26,6 +25,8 @@ import image from "../assets/images/fachada/boulevard-fachada-02.avif";
   }
 
   @media (min-width: 48rem) {
-    figure :global(img) { aspect-ratio: 2.2; }
+    figure :global(img) {
+      aspect-ratio: 2.2;
+    }
   }
 </style>

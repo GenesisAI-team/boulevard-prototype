@@ -1,0 +1,10 @@
+---
+interface Props {
+  id?: string;
+  class?: string;
+}
+
+const { id, class: className } = Astro.props;
+---
+
+<h2 id={id} class:list={["section-banner", className]}><slot /></h2>

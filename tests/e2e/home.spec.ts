@@ -28,6 +28,21 @@ test("la HOME sirve los bloques en orden y mantiene el aviso de preview", async 
   await expect(page).toHaveURL(/#hero$/);
 });
 
+test("la HOME aplica el Design System UX Pilot (pizarra oscura y naranja)", async ({ page }) => {
+  await page.goto("/");
+
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(38, 38, 38)");
+  await expect(page.locator("body")).toHaveCSS("color", "rgb(245, 239, 227)");
+  await expect(page.locator("body")).toHaveCSS("font-family", /Barlow/);
+  await expect(page.locator("h1")).toHaveCSS("font-family", /Alfa Slab One/);
+  await expect(page.locator("#barra h2")).toHaveCSS("background-color", "rgb(247, 147, 30)");
+  await expect(page.locator("#barra h2")).toHaveCSS("color", "rgb(30, 30, 30)");
+  await expect(page.locator("#barra h2")).toHaveCSS("font-family", /Alfa Slab One/);
+  await expect(page.locator("header")).toHaveCSS("background-color", "rgb(30, 30, 30)");
+  await expect(page.getByRole("link", { name: "Ver la carta" })).toHaveCSS("background-color", "rgb(247, 147, 30)");
+  await expect(page.locator("#visitanos")).toHaveCSS("background-color", "rgb(247, 147, 30)");
+});
+
 for (const width of [375, 390, 768, 1280]) {
   test(`la HOME cabe a ${width} px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
