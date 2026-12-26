@@ -1,10 +1,10 @@
 # Boulevard Design System — pizarra oscura / naranja (UX Pilot v0)
 
 **Issue:** GEN-169 · **Fecha de migración:** 2026-12-26 · **Estado:** vigente
-**Fuente de diseño:** `C:\Users\jeffe\Pictures\BOULEVARD\Boulevard-UXPilot-v0(1)\Boulevard` (borrador 1 del Boulevard Design System y lienzo `Boulevard-v0`, copia del 24/12/2026).
+**Referencia de diseño:** entrega **Boulevard UX Pilot v0** del **24/12/2026** (borrador 1 del Boulevard Design System y lienzo `Boulevard-v0`).
 **Implementación:** Astro 7 + TypeScript estricto + Tailwind CSS 4 (`src/styles/global.css`). Sustituye por completo la capa visual «urbano cálido» de GEN-8/GEN-60; **no** cambia el contenido, los assets, el alcance de la HOME ni el Hero 3D de GEN-66.
 
-> Esta migración es un **reemplazo total del sistema visual**. El material de referencia de UX Pilot (`original/*.tsx`, `imagenes/`, `textos/`, `mediciones/`) sirve solo como guía de diseño: no se ha copiado su contenido de ejemplo (carta, precios, horarios, teléfono, reservas, alérgenos, redes sociales) ni sus fotografías. Se mantienen los textos provisionales, las imágenes AVIF de H0 y los `TODO(VERIFICAR)` existentes.
+> Este documento versionado es el contrato visual implementable por agentes. Para aplicar sus patrones y tokens, consultar también [`src/styles/global.css`](../src/styles/global.css). La entrega de UX Pilot se registra como procedencia del diseño y su material fuente permanece privado.
 
 ## 1. Concepto
 
@@ -99,7 +99,7 @@ Clases utilitarias globales: `.shell` (ancho máximo 72 rem / 1152 px), `.sectio
 - **Naranja (`primary`)**: fondos de banners/botones siempre con texto oscuro (`primary-foreground`); como texto/borde/enlace solo sobre superficies oscuras.
 - **Verde (`success`)**: exclusivamente etiquetas «NOVEDAD»; no usar como decoración ni para otros estados.
 - **Tema oscuro único**: no introducir superficies claras ni sombras suaves difusas; mantener bordes naranjas de 2 px y radios 4/6/10 px.
-- **Foco**: `:focus-visible` con contorno naranja de 2 px y `outline-offset: 3px`.
+- **Foco**: `:focus-visible` con contorno naranja de 2 px y `outline-offset: 3px`. El primer Tab muestra «Saltar al contenido» por encima de la cabecera, y Enter traslada el foco a `#contenido`.
 - **Movimiento**: solo transiciones de color de ~150 ms (botones, tarjetas, enlaces); `prefers-reduced-motion: reduce` las desactiva. El Hero 3D conserva su contrato de movimiento de GEN-66 (`docs/HERO_3D.md`).
 - **Contenido**: textos y datos provisionales se mantienen tal cual; los datos no verificados siguen marcados `TODO(VERIFICAR)` y no se copian los ejemplos de UX Pilot. No hay páginas nuevas de Servicios/Galería: solo la HOME existente.
 - **Accesibilidad**: no depender solo del color, mantener jerarquía de encabezados y `alt` reales, objetivos táctiles ≥44 px (clases con `min-height: 2.75rem`).
@@ -109,4 +109,4 @@ Clases utilitarias globales: `.shell` (ancho máximo 72 rem / 1152 px), `.sectio
 - Licencias: `src/assets/fonts/alfa-slab-one-OFL.txt`, `src/assets/fonts/barlow-OFL.txt`, `src/assets/fonts/barlow-condensed-OFL.txt`; aviso en `public/third-party-notices.txt`. Three.js/Meshopt/GSAP se mantienen sin cambios (GEN-66).
 - Referencias visuales: `docs/review/gen-169/` (capturas antes/después en escritorio y móvil).
 - Pruebas: `tests/unit/design-system.test.ts` (tokens/fuentes y ausencia del sistema anterior) y prueba E2E de estilos computados en `tests/e2e/home.spec.ts`; el resto de pruebas de HOME y Hero 3D se mantienen.
-- Documento de referencia cerrado: el brief histórico de dirección «urbano cálido» (GEN-8) y la estructura de GEN-60 se conservan en `docs/DESIGN_BRIEF.md` como antecedentes; para el aspecto visual vigente manda este documento.
+- El [Design Brief](DESIGN_BRIEF.md) conserva la estructura vigente de GEN-60, la narrativa, las reglas de movimiento y la presentación histórica de GEN-8. Este Design System rige el aspecto visual vigente.

@@ -435,7 +435,6 @@ a {
 
 .skip-link {
   position: absolute;
-  z-index: 2;
   left: 1rem;
   top: 1rem;
   padding: 0.65rem 1rem;
@@ -449,6 +448,7 @@ a {
 }
 
 .skip-link:focus {
+  z-index: 21; /* Por encima de la cabecera (20). */
   transform: none;
 }
 

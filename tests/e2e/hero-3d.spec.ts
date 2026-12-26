@@ -1,8 +1,10 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 const modelPattern = /\/media\/models\/.+\.glb$/;
 const poster = "#hero img";
 const canvas = "#hero canvas";
+const scenePattern = /\/(?:model-view|tortilla-scene|three(?:\.core)?|gsap|ScrollTrigger)[.-]|\.glb$/;
+const playerPattern = /\/tortilla-player[.-]/;
 
 for (const [width, height, variant] of [
   [375, 667, "mobile"],
@@ -34,21 +36,37 @@ for (const [width, height, variant] of [
   });
 }
 
-test("el póster está disponible con movimiento reducido y sin WebGL", async ({ page }) => {
+function trackSceneRequests(page: Page, ...patterns: RegExp[]) {
+  const requests: string[] = [];
+  page.on("request", (request) => {
+    const { pathname } = new URL(request.url());
+    if (patterns.some((pattern) => pattern.test(pathname))) requests.push(pathname);
+  });
+  return requests;
+}
+
+async function expectStaticPoster(page: Page, state: "poster" | "fallback") {
+  const image = page.locator(poster);
+  await expect(page.locator("boulevard-tortilla")).toHaveAttribute("data-state", state);
+  await expect(image).toBeVisible();
+  await expect(image).toHaveAttribute("alt", "Tortilla rellena sobre un plato negro");
+  await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBe(960);
+  await expect(image).toHaveCSS("opacity", "1");
+  await expect(page.locator(canvas)).toHaveCount(0);
+}
+
+test("con movimiento reducido mantiene el póster y evita las peticiones 3D", async ({ page }) => {
+  const requests = trackSceneRequests(page, scenePattern, playerPattern);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(page.locator(poster)).toHaveAttribute("alt", "Tortilla rellena sobre un plato negro");
-  await expect.poll(() => page.locator(poster).evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(960);
-  await expect(page.locator(poster)).toHaveCSS("opacity", "1");
-  await expect(page.locator(canvas)).toHaveCount(0);
+  await page.evaluate(async () => { await customElements.whenDefined("boulevard-tortilla"); });
+  await expect(page.locator(poster)).toBeInViewport();
+  await expectStaticPoster(page, "poster");
+  expect(requests).toEqual([]);
+});
 
-  const sceneRequests: string[] = [];
-  page.on("request", (request) => {
-    if (/\.glb$|\/(?:three\.core|model-view|gsap|ScrollTrigger)\./.test(request.url())) {
-      sceneRequests.push(request.url());
-    }
-  });
-  await page.goto("about:blank");
+test("sin WebGL 2 mantiene el póster y evita las peticiones de la escena", async ({ page }) => {
+  const requests = trackSceneRequests(page, scenePattern);
   await page.addInitScript(() => {
     const getContext = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, options?: unknown) {
@@ -57,10 +75,8 @@ test("el póster está disponible con movimiento reducido y sin WebGL", async ({
   });
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  await expect(page.locator(poster)).toHaveCSS("opacity", "1");
-  await expect(page.locator("boulevard-tortilla")).toHaveAttribute("data-state", "fallback");
-  await expect(page.locator(canvas)).toHaveCount(0);
-  expect(sceneRequests).toEqual([]);
+  await expectStaticPoster(page, "fallback");
+  expect(requests).toEqual([]);
 });
 
 test("libera WebGL al cambiar la preferencia y al retirar el Hero", async ({ page }) => {

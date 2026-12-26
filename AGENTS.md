@@ -8,6 +8,8 @@ Guía para agentes de código (OpenCode, Codex, etc.) trabajando en este reposit
 2. Especificación de este repo (README/ROADMAP/docs) si la issue remite a ella.
 3. Criterio propio del agente solo para decisiones mecánicas de implementación; registrar decisiones no triviales como comentarios en la issue o como ADR en `docs/`.
 
+Para cualquier trabajo visual, consultar y aplicar obligatoriamente el [Boulevard Design System UX Pilot v0](docs/DESIGN_SYSTEM.md) y su implementación en [`src/styles/global.css`](src/styles/global.css). Linear determina el alcance y los criterios de aceptación de cada issue.
+
 ## Estrategia de ramas (obligatoria)
 
 - `main` es la rama predeterminada y mantiene la producción de Vercel. Un checkout inicial en `main` no determina la base de trabajo.
@@ -47,7 +49,7 @@ Todas en verde, sin warnings ignorados, PR listo. GitHub Actions ejecuta `valida
 ## Convenciones técnicas
 
 - Astro + TS strictest; sin JS cliente salvo isla justificada en la issue (React incidental solo si se aprueba explícitamente).
-- Tailwind 4 vía `@tailwindcss/vite`; tokens de diseño en `@theme` de `src/styles/global.css`, sin branding final en esta fase.
+- Tailwind 4 vía `@tailwindcss/vite`; tokens del sistema visual vigente en `@theme` de `src/styles/global.css`.
 - Directorios `src/components`, `src/content`, etc. **solo entran cuando exista su primer archivo real** (no vacíos).
 - Comentarios de código solo cuando expliquen algo no obvio; nada de comentarios de sección decorativos.
 - Estructura: `src/{layouts,pages,components,lib,styles}`, `tests/{unit,e2e}`, `docs/`, `public/`.

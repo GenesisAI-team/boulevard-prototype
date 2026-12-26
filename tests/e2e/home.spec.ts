@@ -43,6 +43,24 @@ test("la HOME aplica el Design System UX Pilot (pizarra oscura y naranja)", asyn
   await expect(page.locator("#visitanos")).toHaveCSS("background-color", "rgb(247, 147, 30)");
 });
 
+test("el primer Tab muestra el enlace de salto encima de la cabecera y Enter enfoca el contenido", async ({ page }) => {
+  await page.goto("/");
+  const skipLink = page.getByRole("link", { name: "Saltar al contenido" });
+
+  await page.keyboard.press("Tab");
+  await expect(skipLink).toBeFocused();
+  await expect(skipLink).toBeInViewport({ ratio: 1 });
+  expect(await skipLink.evaluate((link) => {
+    const { left, top, width, height } = link.getBoundingClientRect();
+    const hit = document.elementFromPoint(left + width / 2, top + height / 2);
+    return link.contains(hit) ? null : hit?.outerHTML.split(">")[0] ?? "fuera del viewport";
+  }), "el punto central del enlace debe quedar libre de oclusiones").toBeNull();
+
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#contenido$/);
+  await expect(page.getByRole("main")).toBeFocused();
+});
+
 for (const width of [375, 390, 768, 1280]) {
   test(`la HOME cabe a ${width} px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
