@@ -1,5 +1,6 @@
 import {
   Box3,
+  Color,
   DirectionalLight,
   Group,
   HemisphereLight,
@@ -18,6 +19,8 @@ export function createTortillaScene() {
   const pivot = new Group();
   const key = new DirectionalLight(0xffefda, 2.6);
   key.position.set(-2, 4, 3);
+  const openingKey = key.color.clone();
+  const matchKey = new Color(0xfff7ee);
   const rim = new DirectionalLight(0xfff6e8, 1.6);
   rim.position.set(1, 2, -3);
   scene.add(pivot, new HemisphereLight(0xfaf5eb, 0x9b8272, 2.2), key, rim);
@@ -46,7 +49,8 @@ export function createTortillaScene() {
     },
     setPose({ yaw, zoom, elevation, match }: ReturnType<typeof getTortillaPose>) {
       pivot.rotation.y = yaw;
-      key.intensity = 2.6 - 0.65 * match;
+      key.color.lerpColors(openingKey, matchKey, match);
+      key.intensity = 2.6 - 0.45 * match;
       camera.position.set(0, elevation / zoom, 1.65 / zoom);
       camera.lookAt(0, 0, 0);
     },

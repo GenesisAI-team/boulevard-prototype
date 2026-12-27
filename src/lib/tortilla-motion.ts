@@ -32,6 +32,6 @@ export function getTortillaPose(elapsed: number, progress: number, matchPortrait
     yaw: yaw + (0.25 - yaw) * match,
     elevation: 0.96 - 0.59 * match,
     match,
-    zoom: 1 + 0.17 * scroll,
+    zoom: 1 + 0.17 * (scroll + (1 - scroll) * match),
   };
 }

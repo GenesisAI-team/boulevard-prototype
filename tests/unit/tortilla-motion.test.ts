@@ -48,6 +48,7 @@ describe("corte de Hero a Barra", () => {
   it("deja intacta la pose de apertura y converge al mismo encuadre tras cualquier giro", () => {
     expect(getTortillaPose(1.5, 0).elevation).toBe(0.96);
     expect(getTortillaPose(0, 0.7)).toEqual(getTortillaPose(3, 0.7));
+    expect(getTortillaPose(0, 0.7)).toEqual(getTortillaPose(3, 1));
     expect(getTortillaPose(0, 0.7).elevation).toBeLessThan(0.5);
     expect(getTortillaPose(1.5, 0.7).yaw).toBeCloseTo(getTortillaPose(1.5, 0.699).yaw, 4);
   });

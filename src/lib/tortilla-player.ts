@@ -71,24 +71,8 @@ export async function playTortilla(
       // A late decode must not switch camera or reveal the portrait mid-scroll.
       portraitEnabled ||= photoReady && scroll.progress <= tortillaApproachStart;
       const mix = portraitEnabled ? getBarraReveal(scroll.progress) : 0;
-      reveal.style.opacity = String(Math.min(1, mix / 0.65));
+      reveal.style.opacity = String(mix);
       canvas.style.visibility = mix === 1 ? "hidden" : "";
-      if (mix > 0) {
-        const { clientWidth: width, clientHeight: height } = stage;
-        const cover = Math.max(width / photo.naturalWidth, height / photo.naturalHeight);
-        // Center the plate (57%, 69% in the source) before pulling out to the portrait.
-        const matchedScale = width * 0.85 / (cover * photo.naturalWidth * 0.33);
-        const zoomOut = Math.max(0, (mix - 0.38) / 0.62);
-        const zoom = 1 + (matchedScale - 1) * (1 - zoomOut);
-        const x = -0.07 * cover * photo.naturalWidth * zoom * (1 - zoomOut);
-        const y = -0.19 * cover * photo.naturalHeight * zoom * (1 - zoomOut);
-        photo.style.transform = `translate(${x}px, ${y}px) scale(${zoom})`;
-        const radiusX = 47 + 68 * mix;
-        const radiusY = 20 + 95 * zoomOut;
-        reveal.style.maskImage = mix === 1
-          ? "none"
-          : `radial-gradient(ellipse ${radiusX}% ${radiusY}% at 50% 52%, black 76%, transparent)`;
-      }
       if (mix < 1) {
         tortilla.setPose(getTortillaPose(idle, scroll.progress, portraitEnabled));
         view.render();
@@ -153,7 +137,7 @@ export async function playTortilla(
         trigger: hero,
         start: "top top",
         end: () => {
-          // Keep the face visible as the portrait settles.
+          // Keep the plate visible as the crop settles.
           const portraitLimit = stage.getBoundingClientRect().top - hero.getBoundingClientRect().top
             + stage.clientHeight * 0.23;
           return `+=${Math.min(hero.offsetHeight * 0.46, window.innerHeight * 0.54, portraitLimit)}`;

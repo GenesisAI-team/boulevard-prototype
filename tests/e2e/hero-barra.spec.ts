@@ -26,14 +26,26 @@ test("el corte se puede interrumpir, invertir y retomar después de cambiar el v
   );
 
   const opacity = () => shot.evaluate((element) => Number(getComputedStyle(element).opacity));
-  await scrollThroughHero(page, 0.82);
+  await scrollThroughHero(page, 0.85);
   await expect.poll(opacity).toBeGreaterThan(0.35);
   await expect.poll(opacity).toBeLessThan(0.65);
   await scrollThroughHero(page, 1.03);
   await expect(shot).toHaveCSS("opacity", "1");
   await expect(canvas).toHaveCSS("visibility", "hidden");
+  const galleryPortrait = page.getByRole("img", { name: "Un hombre sostiene una tortilla frente al mostrador de un bar" });
+  await expect(galleryPortrait).toBeInViewport();
+  await expect(galleryPortrait).toHaveCSS("opacity", "1");
+  await expect(shot).toHaveCSS("overflow", "hidden");
+  const bounds = await shot.evaluate((element) => {
+    const stage = element.parentElement!;
+    const frame = stage.getBoundingClientRect();
+    const crop = element.getBoundingClientRect();
+    return { height: crop.height / frame.height, top: (crop.top - frame.top) / frame.height };
+  });
+  expect(bounds.height).toBeLessThan(0.6);
+  expect(bounds.top).toBeGreaterThan(0.2);
 
-  await scrollThroughHero(page, 0.82);
+  await scrollThroughHero(page, 0.85);
   await expect.poll(opacity).toBeLessThan(0.65);
   await expect.poll(opacity).toBeGreaterThan(0.35);
   await scrollThroughHero(page, 0.55);
@@ -44,7 +56,8 @@ test("el corte se puede interrumpir, invertir y retomar después de cambiar el v
     height: innerHeight,
   }));
   await page.setViewportSize({ width: width + 40, height: height + 40 });
-  await scrollThroughHero(page, 1.03);
+  // Leave room for ScrollTrigger to refresh its bounds after the viewport changes.
+  await scrollThroughHero(page, 1.2);
   await expect(shot).toHaveCSS("opacity", "1");
   await expect(canvas).toHaveCount(1);
 
