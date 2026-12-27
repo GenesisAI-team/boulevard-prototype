@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getTortillaPose, selectTortillaVariant, stepTortillaIdle } from "../../src/lib/tortilla-motion";
+import { getBarraReveal, getTortillaPose, selectTortillaVariant, stepTortillaIdle } from "../../src/lib/tortilla-motion";
 
 describe("variante de tortilla", () => {
   it("usa el modelo ligero en móvil/tablet y el de detalle a partir de 1024 px", () => {
@@ -41,5 +41,23 @@ describe("pose de la tortilla", () => {
     expect(stepTortillaIdle(1, 0, -100)).toBe(1);
     expect(stepTortillaIdle(4.49, 0, 33)).toBe(4.5);
     expect(getTortillaPose(4.5, 0)).toEqual(getTortillaPose(5, 0));
+  });
+});
+
+describe("corte de Hero a Barra", () => {
+  it("deja intacta la pose de apertura y converge al mismo encuadre tras cualquier giro", () => {
+    expect(getTortillaPose(1.5, 0).elevation).toBe(0.96);
+    expect(getTortillaPose(0, 0.7)).toEqual(getTortillaPose(3, 0.7));
+    expect(getTortillaPose(0, 0.7)).toEqual(getTortillaPose(3, 1));
+    expect(getTortillaPose(0, 0.7).elevation).toBeLessThan(0.5);
+    expect(getTortillaPose(1.5, 0.7).yaw).toBeCloseTo(getTortillaPose(1.5, 0.699).yaw, 4);
+  });
+
+  it("limita el revelado progresivo de la foto a la ventana del corte", () => {
+    expect(getBarraReveal(-1)).toBe(0);
+    expect(getBarraReveal(0.7)).toBe(0);
+    expect(getBarraReveal(0.85)).toBeGreaterThan(0.4);
+    expect(getBarraReveal(0.85)).toBeLessThan(0.6);
+    expect(getBarraReveal(2)).toBe(1);
   });
 });

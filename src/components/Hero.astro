@@ -93,7 +93,7 @@ import poster from "../assets/images/hero/tortilla-poster.webp";
     pointer-events: none;
   }
 
-  boulevard-tortilla img,
+  boulevard-tortilla > img,
   boulevard-tortilla :global(canvas) {
     position: absolute;
     inset: 0;
@@ -105,8 +105,28 @@ import poster from "../assets/images/hero/tortilla-poster.webp";
     pointer-events: none;
   }
 
-  boulevard-tortilla[data-state="ready"] img {
+  boulevard-tortilla[data-state="ready"] > img {
     opacity: 0;
+  }
+
+  boulevard-tortilla :global(.tortilla-reveal) {
+    position: absolute;
+    inset: 27% 0 19%;
+    overflow: hidden;
+    mask-image: radial-gradient(ellipse 58% 53%, black 84%, transparent);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  boulevard-tortilla :global(.tortilla-reveal img) {
+    position: absolute;
+    /* The plate spans 26.3% of the photo and is centered at (56.25%, 65.8%). */
+    top: 50%;
+    left: 50%;
+    width: 350%;
+    max-width: none;
+    height: auto;
+    transform: translate(-56.25%, -65.8%);
   }
 
   .hero-figure .media-note {

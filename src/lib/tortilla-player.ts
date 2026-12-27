@@ -1,6 +1,10 @@
-import { getTortillaPose, stepTortillaIdle, tortillaIdleDuration } from "./tortilla-motion";
-
-let scrollTriggerSuspended = false;
+import {
+  getBarraReveal,
+  getTortillaPose,
+  stepTortillaIdle,
+  tortillaApproachStart,
+  tortillaIdleDuration,
+} from "./tortilla-motion";
 
 export async function playTortilla(
   stage: HTMLElement,
@@ -42,21 +46,17 @@ export async function playTortilla(
 
   const [{ gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
   gsap.registerPlugin(ScrollTrigger);
-  function releaseScrollTrigger() {
-    if (!scrollTriggerSuspended && ScrollTrigger.getAll().length === 0) {
-      ScrollTrigger.disable();
-      scrollTriggerSuspended = true;
-    }
-  }
+  signal.throwIfAborted();
 
-  if (signal.aborted) {
-    releaseScrollTrigger();
-    signal.throwIfAborted();
-  }
-  if (scrollTriggerSuspended) {
-    ScrollTrigger.enable();
-    scrollTriggerSuspended = false;
-  }
+  const portrait = document.querySelector<HTMLImageElement>("#barra img");
+  const reveal = document.createElement("div");
+  reveal.className = "tortilla-reveal";
+  reveal.setAttribute("aria-hidden", "true");
+  const photo = document.createElement("img");
+  photo.alt = "";
+  reveal.append(photo);
+  let photoReady = false;
+  let portraitEnabled = false;
 
   const scroll = { progress: 0 };
   let idle = 0;
@@ -68,8 +68,15 @@ export async function playTortilla(
   function draw() {
     if (signal.aborted || !visible || document.hidden) return;
     try {
-      tortilla.setPose(getTortillaPose(idle, scroll.progress));
-      view.render();
+      // A late decode must not switch camera or reveal the portrait mid-scroll.
+      portraitEnabled ||= photoReady && scroll.progress <= tortillaApproachStart;
+      const mix = portraitEnabled ? getBarraReveal(scroll.progress) : 0;
+      reveal.style.opacity = String(mix);
+      canvas.style.visibility = mix === 1 ? "hidden" : "";
+      if (mix < 1) {
+        tortilla.setPose(getTortillaPose(idle, scroll.progress, portraitEnabled));
+        view.render();
+      }
     } catch {
       onFailure();
     }
@@ -117,7 +124,7 @@ export async function playTortilla(
     gsap.ticker.remove(tick);
     animations.revert();
     resize.disconnect();
-    releaseScrollTrigger();
+    reveal.remove();
   }, { once: true });
   animations.add(() => {
     gsap.to(scroll, {
@@ -129,7 +136,12 @@ export async function playTortilla(
       scrollTrigger: {
         trigger: hero,
         start: "top top",
-        end: () => `+=${Math.min(hero.offsetHeight * 0.46, window.innerHeight * 0.54)}`,
+        end: () => {
+          // Keep the plate visible as the crop settles.
+          const portraitLimit = stage.getBoundingClientRect().top - hero.getBoundingClientRect().top
+            + stage.clientHeight * 0.23;
+          return `+=${Math.min(hero.offsetHeight * 0.46, window.innerHeight * 0.54, portraitLimit)}`;
+        },
         scrub: 0.22,
       },
     });
@@ -138,7 +150,17 @@ export async function playTortilla(
   window.addEventListener("resize", fit, { signal });
   document.addEventListener("visibilitychange", sync, { signal });
 
-  stage.append(canvas);
+  stage.append(canvas, reveal);
+  if (portrait) {
+    photo.src = portrait.currentSrc || portrait.src;
+    void photo.decode().then(() => {
+      if (signal.aborted) return;
+      photoReady = true;
+      sync();
+    }, () => {
+      // Keep the 3D view if the portrait cannot be decoded.
+    });
+  }
   stage.dataset["state"] = "ready";
   return {
     setVisible(value: boolean) {

@@ -1,4 +1,5 @@
 export const tortillaIdleDuration = 4.5;
+export const tortillaApproachStart = 0.22;
 
 export function selectTortillaVariant(viewportWidth: number) {
   return viewportWidth >= 1024 ? "desktop" : "mobile";
@@ -14,11 +15,23 @@ export function stepTortillaIdle(elapsed: number, progress: number, deltaMs: num
   return Math.min(tortillaIdleDuration, elapsed + seconds * (1 - easeScroll(progress)));
 }
 
-export function getTortillaPose(elapsed: number, progress: number) {
+const matchStart = 0.7;
+
+export function getBarraReveal(progress: number) {
+  return easeScroll((progress - matchStart) / (1 - matchStart));
+}
+
+export function getTortillaPose(elapsed: number, progress: number, matchPortrait = true) {
   const scroll = easeScroll(progress);
   const idle = Math.min(1, Math.max(0, elapsed / tortillaIdleDuration));
+  const match = matchPortrait
+    ? easeScroll((progress - tortillaApproachStart) / (matchStart - tortillaApproachStart))
+    : 0;
+  const yaw = -0.5 + 0.9 * (1 - (1 - idle) ** 2) + 0.38 * scroll;
   return {
-    yaw: -0.5 + 0.9 * (1 - (1 - idle) ** 2) + 0.38 * scroll,
-    zoom: 1 + 0.17 * scroll,
+    yaw: yaw + (0.25 - yaw) * match,
+    elevation: 0.96 - 0.59 * match,
+    match,
+    zoom: 1 + 0.17 * (scroll + (1 - scroll) * match),
   };
 }
